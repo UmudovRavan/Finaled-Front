@@ -11,7 +11,7 @@ import {
 import { stockService } from '../api';
 import type { StockMovement, StockProduct, Warehouse, MovementType } from '../types';
 import { formatCurrency, formatDate } from '../utils';
-import { Modal, MovementTypeBadge } from '../components/common';
+import { Modal, MovementTypeBadge, Select } from '../components/common';
 import { useLanguage } from '../context';
 
 export const StockMovementsPage: React.FC = () => {
@@ -135,7 +135,7 @@ export const StockMovementsPage: React.FC = () => {
           />
         </div>
 
-        <select
+        <Select
           value={typeFilter}
           onChange={(e) => setTypeFilter(e.target.value)}
           className="text-xs rounded-xl px-3 py-2.5 border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111827] text-slate-700 dark:text-slate-200 focus:outline-none focus:border-indigo-500"
@@ -144,7 +144,7 @@ export const StockMovementsPage: React.FC = () => {
           <option value="IN">Yalnız Mədaxil (Giriş)</option>
           <option value="OUT">Yalnız Məxaric (Çıxış)</option>
           <option value="TRANSFER">Anbarlararası Transfer</option>
-        </select>
+        </Select>
       </div>
 
       {/* Movements Table */}
@@ -239,7 +239,7 @@ export const StockMovementsPage: React.FC = () => {
             <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
               Məhsul Seçimi *
             </label>
-            <select
+            <Select
               value={formData.productId}
               onChange={(e) => {
                 const p = products.find((x) => x.id === e.target.value);
@@ -256,7 +256,7 @@ export const StockMovementsPage: React.FC = () => {
                   {p.name} ({p.sku}) — Mövcud: {p.currentStock} {p.unit}
                 </option>
               ))}
-            </select>
+            </Select>
           </div>
 
           <div className="grid grid-cols-2 gap-3">
@@ -264,7 +264,7 @@ export const StockMovementsPage: React.FC = () => {
               <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
                 {formData.type === 'IN' ? 'Qəbul Edən Anbar' : 'Çıxış Edən Anbar'}
               </label>
-              <select
+              <Select
                 value={formData.warehouseId}
                 onChange={(e) => setFormData({ ...formData, warehouseId: e.target.value })}
                 className="w-full text-xs rounded-xl px-3 py-2 border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-[#161F30] text-slate-900 dark:text-white focus:outline-none focus:border-indigo-500"
@@ -272,7 +272,7 @@ export const StockMovementsPage: React.FC = () => {
                 {warehouses.map((w) => (
                   <option key={w.id} value={w.id}>{w.name}</option>
                 ))}
-              </select>
+              </Select>
             </div>
 
             {formData.type === 'TRANSFER' ? (
@@ -280,7 +280,7 @@ export const StockMovementsPage: React.FC = () => {
                 <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
                   Qəbul Edən Anbar
                 </label>
-                <select
+                <Select
                   value={formData.toWarehouseId}
                   onChange={(e) => setFormData({ ...formData, toWarehouseId: e.target.value })}
                   className="w-full text-xs rounded-xl px-3 py-2 border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-[#161F30] text-slate-900 dark:text-white focus:outline-none focus:border-indigo-500"
@@ -289,7 +289,7 @@ export const StockMovementsPage: React.FC = () => {
                   {warehouses.map((w) => (
                     <option key={w.id} value={w.id}>{w.name}</option>
                   ))}
-                </select>
+                </Select>
               </div>
             ) : (
               <div>

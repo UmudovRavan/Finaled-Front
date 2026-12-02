@@ -47,23 +47,8 @@ export const UsersPage: React.FC = () => {
     loadData();
   }, [loadData]);
 
-  // Filter out system admin roles so they cannot be assigned when adding regular tenant users
   const assignableRoles = useMemo(() => {
-    return roles.filter((r) => {
-      if (!r || !r.name) return false;
-      if (r.isSystemRole) return false;
-      const normalized = r.name.toLowerCase().trim().replace(/[\s\-_]/g, '');
-      if (
-        normalized === 'tenantadmin' ||
-        normalized === 'tenantadministrator' ||
-        normalized === 'platformsuperadmin' ||
-        normalized === 'superadmin' ||
-        normalized === 'superadministrator'
-      ) {
-        return false;
-      }
-      return true;
-    });
+    return roles.filter((r) => Boolean(r && r.name));
   }, [roles]);
 
   const handleCreateUser = async (e: React.FormEvent) => {

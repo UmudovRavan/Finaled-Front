@@ -1,3 +1,4 @@
+import { Select } from '../common';
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import {
@@ -235,13 +236,13 @@ export const NewStockReconciliationForm: React.FC<
               Series <span className="text-red-500">*</span>
             </label>
             <div className="relative">
-              <select
+              <Select
                 value={series}
                 onChange={(e) => setSeries(e.target.value)}
                 className="w-full appearance-none bg-[#F3F4F6] dark:bg-[#202024] px-3 py-1.5 pr-8 rounded-lg text-slate-800 dark:text-zinc-200 border border-transparent focus:border-slate-300 dark:focus:border-[#2E2E33] outline-none text-xs cursor-pointer"
               >
                 <option value="MAT-RECO-.YYYY.-">MAT-RECO-.YYYY.-</option>
-              </select>
+              </Select>
               <ChevronsUpDown className="w-3.5 h-3.5 text-slate-400 absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none" />
             </div>
           </div>
@@ -265,7 +266,7 @@ export const NewStockReconciliationForm: React.FC<
               Purpose <span className="text-red-500">*</span>
             </label>
             <div className="relative">
-              <select
+              <Select
                 value={purpose}
                 onChange={(e) =>
                   setPurpose(e.target.value as StockReconciliationPurpose)
@@ -274,7 +275,7 @@ export const NewStockReconciliationForm: React.FC<
               >
                 <option value="Opening Stock">Opening Stock</option>
                 <option value="Stock Reconciliation">Stock Reconciliation</option>
-              </select>
+              </Select>
               <ChevronsUpDown className="w-3.5 h-3.5 text-slate-400 absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none" />
             </div>
           </div>

@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" fill="none">
+  <defs>
+    <linearGradient id="buyingNeon" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ff00a8" />
+      <stop offset="50%" stop-color="#b000ff" />
+      <stop offset="100%" stop-color="#00a8ff" />
+    </linearGradient>
+  </defs>
+
+  <!-- Outer rounded border -->
+  <rect
+    x="36"
+    y="36"
+    width="440"
+    height="440"
+    rx="96"
+    stroke="url(#buyingNeon)"
+    stroke-width="24"
+  />
+
+  <!-- Speed lines -->
+  <path d="M96 206H146" stroke="url(#buyingNeon)" stroke-width="20" stroke-linecap="round" />
+  <path d="M84 252H154" stroke="url(#buyingNeon)" stroke-width="20" stroke-linecap="round" />
+  <path d="M108 298H162" stroke="url(#buyingNeon)" stroke-width="20" stroke-linecap="round" />
+
+  <!-- Shopping cart handle and body -->
+  <path
+    d="M126 156H172L210 310C213 322 224 330 236 330H352C364 330 375 322 379 310L404 222H192"
+    stroke="url(#buyingNeon)"
+    stroke-width="22"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+
+  <!-- Package box inside cart -->
+  <path
+    d="M236 220V164L290 138L344 164V220"
+    stroke="url(#buyingNeon)"
+    stroke-width="18"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+  <path
+    d="M236 164L290 190L344 164"
+    stroke="url(#buyingNeon)"
+    stroke-width="16"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+  <path
+    d="M290 190V220"
+    stroke="url(#buyingNeon)"
+    stroke-width="16"
+    stroke-linecap="round"
+  />
+
+  <!-- Cart wheels -->
+  <circle cx="238" cy="378" r="22" fill="url(#buyingNeon)" />
+  <circle cx="304" cy="378" r="22" fill="url(#buyingNeon)" />
+
+  <!-- Checkmark badge -->
+  <circle cx="368" cy="348" r="54" fill="#0B0F19" stroke="url(#buyingNeon)" stroke-width="20" />
+  <path
+    d="M344 349L361 366L394 331"
+    stroke="url(#buyingNeon)"
+    stroke-width="20"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+</svg>

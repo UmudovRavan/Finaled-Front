@@ -1,3 +1,4 @@
+import { Select } from '../common';
 import React, { useState, useRef, useEffect } from 'react';
 import { SlidersHorizontal, ArrowUpDown, X, Plus, Check } from 'lucide-react';
 import { usePackingSlip } from '../../context';
@@ -231,7 +232,7 @@ export const PackingSlipQuickFilters: React.FC = () => {
           <div className="space-y-2 max-h-60 overflow-y-auto pr-1">
             {draftRules.map((rule) => (
               <div key={rule.id} className="flex items-center gap-2">
-                <select
+                <Select
                   value={rule.field}
                   onChange={(e) =>
                     setDraftRules((prev) =>
@@ -247,9 +248,9 @@ export const PackingSlipQuickFilters: React.FC = () => {
                       {f}
                     </option>
                   ))}
-                </select>
+                </Select>
 
-                <select
+                <Select
                   value={rule.operator}
                   onChange={(e) =>
                     setDraftRules((prev) =>
@@ -265,7 +266,7 @@ export const PackingSlipQuickFilters: React.FC = () => {
                   <option value="Equals">Equals</option>
                   <option value="Like">Like</option>
                   <option value="!=">!=</option>
-                </select>
+                </Select>
 
                 <input
                   type="text"

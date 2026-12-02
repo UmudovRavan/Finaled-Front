@@ -1,3 +1,4 @@
+import { Select } from '../components/common';
 import React, { useState, useMemo, useEffect, useCallback } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import { stockService } from '../api/stockService';
@@ -313,7 +314,7 @@ export const StockLedgerReportPage: React.FC = () => {
         {/* Row 3: Currency ↕, Enable Serial / Batch Bundle */}
         <div className="flex flex-wrap items-center gap-6 pt-1">
           <div className="w-48">
-            <select
+            <Select
               value={currency}
               onChange={(e) => setCurrency(e.target.value)}
               className="w-full bg-[#F4F5F7] dark:bg-[#1E1E22] text-slate-800 dark:text-zinc-200 text-xs px-2.5 py-1.5 rounded-md border border-transparent focus:border-slate-300 dark:focus:border-zinc-700 outline-none transition-all cursor-pointer"
@@ -322,7 +323,7 @@ export const StockLedgerReportPage: React.FC = () => {
               <option value="USD">USD ($)</option>
               <option value="AZN">AZN (₼)</option>
               <option value="EUR">EUR (€)</option>
-            </select>
+            </Select>
           </div>
 
           <div>

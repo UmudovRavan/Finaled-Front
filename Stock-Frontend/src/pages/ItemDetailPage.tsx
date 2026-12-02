@@ -33,7 +33,7 @@ import {
 import { stockService } from '../api';
 import type { ItemRecord } from '../types';
 import { ItemDetailSidebar } from '../components/item/ItemDetailSidebar';
-import { DocumentCommentsActivity } from '../components/common';
+import { DocumentCommentsActivity, Select } from '../components/common';
 
 type DetailTabType =
   | 'details'
@@ -708,11 +708,11 @@ export const ItemDetailPage: React.FC = () => {
                           </label>
                           <div className="border border-slate-200 dark:border-[#27272A] rounded-lg overflow-hidden bg-white dark:bg-[#18181B]">
                             <div className="flex flex-wrap items-center gap-1 p-2 bg-[#F9FAFB] dark:bg-[#202024] border-b border-slate-200 dark:border-[#27272A] text-slate-600 dark:text-zinc-400">
-                              <select className="bg-transparent border border-slate-200 dark:border-zinc-700 rounded px-1.5 py-0.5 text-xs outline-none">
+                              <Select className="bg-transparent border border-slate-200 dark:border-zinc-700 rounded px-1.5 py-0.5 text-xs outline-none">
                                 <option>Normal</option>
                                 <option>Heading 1</option>
                                 <option>Heading 2</option>
-                              </select>
+                              </Select>
                               <div className="w-px h-4 bg-slate-300 dark:bg-zinc-700 mx-1" />
                               <button type="button" className="p-1 hover:bg-slate-200 dark:hover:bg-zinc-700 rounded">
                                 <Bold className="w-3.5 h-3.5" />
@@ -1100,7 +1100,7 @@ export const ItemDetailPage: React.FC = () => {
                           <span>Valuation Method</span>
                           <HelpCircle className="w-3.5 h-3.5 text-slate-400 stroke-[1.75]" />
                         </label>
-                        <select
+                        <Select
                           value={valuationMethod}
                           onChange={(e) => setValuationMethod(e.target.value)}
                           className="w-full h-8 px-3 bg-[#F4F5F7] dark:bg-[#202024] hover:bg-[#EBEEF2] dark:hover:bg-[#27272A] focus:bg-white dark:focus:bg-[#18181B] text-slate-900 dark:text-white rounded-lg border border-transparent focus:border-slate-300 dark:focus:border-[#2E2E33] outline-none text-xs transition-colors"
@@ -1109,7 +1109,7 @@ export const ItemDetailPage: React.FC = () => {
                           <option value="FIFO">FIFO</option>
                           <option value="Moving Average">Moving Average</option>
                           <option value="LIFO">LIFO</option>
-                        </select>
+                        </Select>
                       </div>
 
                       <div>
@@ -1151,7 +1151,7 @@ export const ItemDetailPage: React.FC = () => {
                           <label className="block text-slate-700 dark:text-zinc-300 font-medium mb-1.5">
                             Default Material Request Type
                           </label>
-                          <select
+                          <Select
                             value={defaultMaterialRequestType}
                             onChange={(e) => setDefaultMaterialRequestType(e.target.value)}
                             className="w-full h-8 px-3 bg-[#F4F5F7] dark:bg-[#202024] hover:bg-[#EBEEF2] dark:hover:bg-[#27272A] focus:bg-white dark:focus:bg-[#18181B] text-slate-900 dark:text-white rounded-lg border border-transparent focus:border-slate-300 dark:focus:border-[#2E2E33] outline-none text-xs transition-colors"
@@ -1161,7 +1161,7 @@ export const ItemDetailPage: React.FC = () => {
                             <option value="Material Issue">Material Issue</option>
                             <option value="Manufacture">Manufacture</option>
                             <option value="Customer Provided">Customer Provided</option>
-                          </select>
+                          </Select>
                         </div>
                       </div>
 
@@ -1907,7 +1907,7 @@ export const ItemDetailPage: React.FC = () => {
                       <label className="block text-slate-700 dark:text-zinc-300 font-medium mb-1.5">
                         Quality Inspection Template
                       </label>
-                      <select
+                      <Select
                         value={qualityInspectionTemplate}
                         onChange={(e) => setQualityInspectionTemplate(e.target.value)}
                         className="w-full h-8 px-3 bg-[#F4F5F7] dark:bg-[#202024] hover:bg-[#EBEEF2] dark:hover:bg-[#27272A] focus:bg-white dark:focus:bg-[#18181B] text-slate-900 dark:text-white rounded-lg border border-transparent focus:border-slate-300 dark:focus:border-[#2E2E33] outline-none text-xs transition-colors cursor-pointer"
@@ -1918,7 +1918,7 @@ export const ItemDetailPage: React.FC = () => {
                             {t.templateName}
                           </option>
                         ))}
-                      </select>
+                      </Select>
                     </div>
                   </div>
                 </div>

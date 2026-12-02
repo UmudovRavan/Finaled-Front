@@ -1,3 +1,4 @@
+import { Select } from '../components/common';
 import React, { useState, useEffect } from 'react';
 import { useParams } from 'react-router-dom';
 import { ChevronDown, ChevronUp, Plus } from 'lucide-react';
@@ -71,7 +72,7 @@ export const UOMConversionFactorDetailPage: React.FC = () => {
                   Category <span className="text-red-500">*</span>
                 </label>
                 <div className="relative">
-                  <select
+                  <Select
                     value={formData.category ?? 'Unit'}
                     onChange={(e) => setFormData({ ...formData, category: e.target.value })}
                     className="w-full appearance-none bg-[#F4F5F7] dark:bg-[#202024] text-slate-800 dark:text-zinc-200 px-3 py-2 pr-8 rounded-lg border border-transparent focus:border-slate-300 dark:focus:border-zinc-700 focus:bg-white dark:focus:bg-[#151518] outline-none text-xs transition-all cursor-pointer"
@@ -81,7 +82,7 @@ export const UOMConversionFactorDetailPage: React.FC = () => {
                         {cat}
                       </option>
                     ))}
-                  </select>
+                  </Select>
                   <ChevronDown className="w-3.5 h-3.5 text-slate-400 absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none" />
                 </div>
               </div>
@@ -92,7 +93,7 @@ export const UOMConversionFactorDetailPage: React.FC = () => {
                     From <span className="text-red-500">*</span>
                   </label>
                   <div className="relative">
-                    <select
+                    <Select
                       value={resolveUomName(formData.fromUOM)}
                       onChange={(e) => setFormData({ ...formData, fromUOM: e.target.value })}
                       className="w-full appearance-none bg-[#F4F5F7] dark:bg-[#202024] text-slate-800 dark:text-zinc-200 px-3 py-2 pr-8 rounded-lg border border-transparent focus:border-slate-300 dark:focus:border-zinc-700 focus:bg-white dark:focus:bg-[#151518] outline-none text-xs transition-all cursor-pointer"
@@ -103,7 +104,7 @@ export const UOMConversionFactorDetailPage: React.FC = () => {
                           {u.uomName}
                         </option>
                       ))}
-                    </select>
+                    </Select>
                     <ChevronDown className="w-3.5 h-3.5 text-slate-400 absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none" />
                   </div>
                 </div>
@@ -113,7 +114,7 @@ export const UOMConversionFactorDetailPage: React.FC = () => {
                     To <span className="text-red-500">*</span>
                   </label>
                   <div className="relative">
-                    <select
+                    <Select
                       value={resolveUomName(formData.toUOM)}
                       onChange={(e) => setFormData({ ...formData, toUOM: e.target.value })}
                       className="w-full appearance-none bg-[#F4F5F7] dark:bg-[#202024] text-slate-800 dark:text-zinc-200 px-3 py-2 pr-8 rounded-lg border border-transparent focus:border-slate-300 dark:focus:border-zinc-700 focus:bg-white dark:focus:bg-[#151518] outline-none text-xs transition-all cursor-pointer"
@@ -124,7 +125,7 @@ export const UOMConversionFactorDetailPage: React.FC = () => {
                           {u.uomName}
                         </option>
                       ))}
-                    </select>
+                    </Select>
                     <ChevronDown className="w-3.5 h-3.5 text-slate-400 absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none" />
                   </div>
                 </div>

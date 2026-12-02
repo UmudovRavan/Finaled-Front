@@ -1,3 +1,4 @@
+import { Select } from '../components/common';
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { MessageSquare, Heart, ChevronDown, X, FileText, Plus } from 'lucide-react';
@@ -45,7 +46,7 @@ export const ShippingRulePage: React.FC = () => {
 
           {/* Calculate Based ... Dropdown */}
           <div className="relative w-44">
-            <select
+            <Select
               value={filterCalculateBasedOn}
               onChange={(e) => setFilterCalculateBasedOn(e.target.value)}
               className="w-full bg-[#F4F5F7] dark:bg-[#1E1E22] text-slate-800 dark:text-zinc-200 text-xs px-2.5 py-1.5 rounded-md border border-transparent focus:border-slate-300 dark:focus:border-zinc-700 focus:bg-white dark:focus:bg-[#151518] outline-none transition-all cursor-pointer"
@@ -54,7 +55,7 @@ export const ShippingRulePage: React.FC = () => {
               <option value="Fixed">Fixed</option>
               <option value="Net Total">Net Total</option>
               <option value="Net Weight">Net Weight</option>
-            </select>
+            </Select>
           </div>
 
           {/* Filter ✕ Button */}

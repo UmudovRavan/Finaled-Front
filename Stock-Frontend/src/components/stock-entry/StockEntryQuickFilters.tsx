@@ -1,3 +1,4 @@
+import { Select } from '../common';
 import React, { useState, useRef, useEffect } from 'react';
 import {
   SlidersHorizontal,
@@ -237,7 +238,7 @@ export const StockEntryQuickFilters: React.FC = () => {
                 {draftRules.map((rule) => (
                   <div key={rule.id} className="flex items-center gap-2">
                     {/* Field Selector */}
-                    <select
+                    <Select
                       value={rule.field}
                       onChange={(e) =>
                         setDraftRules((prev) =>
@@ -253,10 +254,10 @@ export const StockEntryQuickFilters: React.FC = () => {
                           {f}
                         </option>
                       ))}
-                    </select>
+                    </Select>
 
                     {/* Operator */}
-                    <select
+                    <Select
                       value={rule.operator}
                       onChange={(e) =>
                         setDraftRules((prev) =>
@@ -273,7 +274,7 @@ export const StockEntryQuickFilters: React.FC = () => {
                       <option value="Like">Like</option>
                       <option value="In">In</option>
                       <option value="!=">!=</option>
-                    </select>
+                    </Select>
 
                     {/* Value Input */}
                     <input

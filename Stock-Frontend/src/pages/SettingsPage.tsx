@@ -1,3 +1,4 @@
+import { Select } from '../components/common';
 import React, { useState, useEffect, useRef } from 'react';
 import { stockService } from '../api';
 import {
@@ -157,7 +158,7 @@ const SelectField: React.FC<{
       {info && <InfoIcon title={info} />}
     </label>
     <div className="relative">
-      <select
+      <Select
         value={value}
         onChange={(e) => onChange(e.target.value)}
         className="w-full appearance-none rounded-md bg-[#F3F3F3] dark:bg-[#1F1F23] border border-transparent focus:border-slate-300 dark:focus:border-[#3F3F46] focus:bg-white dark:focus:bg-[#18181B] px-3 py-1.5 pr-8 text-[13px] text-[#1F272E] dark:text-[#F4F4F5] outline-none transition-colors cursor-pointer"
@@ -167,7 +168,7 @@ const SelectField: React.FC<{
             {opt}
           </option>
         ))}
-      </select>
+      </Select>
       <ChevronsUpDown className="w-3.5 h-3.5 text-slate-500 dark:text-[#71717A] pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2" />
     </div>
     {helperText && (

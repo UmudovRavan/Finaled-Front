@@ -1,3 +1,4 @@
+import { Select } from '../common';
 import React, { useState, useRef, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import {
@@ -455,14 +456,14 @@ export const NewStockEntryForm: React.FC<NewStockEntryFormProps> = ({
                   Series <span className="text-rose-500">*</span>
                 </label>
                 <div className="relative">
-                  <select
+                  <Select
                     value={series}
                     onChange={(e) => setSeries(e.target.value)}
                     className="w-full appearance-none bg-[#F3F4F6] dark:bg-[#202024] hover:bg-[#EBEDF0] dark:hover:bg-[#27272B] text-slate-800 dark:text-zinc-200 text-xs px-3 py-2 pr-8 rounded-lg outline-none border border-transparent focus:border-slate-300 dark:focus:border-zinc-700 transition-all"
                   >
                     <option value="MAT-STE-.YYYY.-">MAT-STE-.YYYY.-</option>
                     <option value="STE-.YYYY.-">STE-.YYYY.-</option>
-                  </select>
+                  </Select>
                   <ChevronsUpDown className="w-3.5 h-3.5 text-slate-400 absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none" />
                 </div>
               </div>
@@ -473,7 +474,7 @@ export const NewStockEntryForm: React.FC<NewStockEntryFormProps> = ({
                   Stock Entry Type <span className="text-rose-500">*</span>
                 </label>
                 <div className="relative">
-                  <select
+                  <Select
                     value={stockEntryType}
                     onChange={(e) => setStockEntryType(e.target.value as StockEntryType)}
                     className="w-full appearance-none bg-[#F3F4F6] dark:bg-[#202024] hover:bg-[#EBEDF0] dark:hover:bg-[#27272B] text-slate-800 dark:text-zinc-200 text-xs px-3 py-2 pr-8 rounded-lg outline-none border border-transparent focus:border-slate-300 dark:focus:border-zinc-700 transition-all"
@@ -483,7 +484,7 @@ export const NewStockEntryForm: React.FC<NewStockEntryFormProps> = ({
                     <option value="Material Transfer">Material Transfer</option>
                     <option value="Manufacture">Manufacture</option>
                     <option value="Repack">Repack</option>
-                  </select>
+                  </Select>
                   <ChevronsUpDown className="w-3.5 h-3.5 text-slate-400 absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none" />
                 </div>
               </div>

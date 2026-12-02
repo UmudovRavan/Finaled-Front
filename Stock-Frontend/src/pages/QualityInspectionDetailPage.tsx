@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { Plus, Trash2, CheckCircle, Ban } from 'lucide-react';
 import { useQualityInspection, useQualityInspectionTemplate, useItem } from '../context';
-import { DocumentCommentsActivity, DocumentSidebarMeta } from '../components/common';
+import { DocumentCommentsActivity, DocumentSidebarMeta, Select } from '../components/common';
 import type { QualityInspectionReadingItem, QualityInspectionType } from '../types';
 
 export const QualityInspectionDetailPage: React.FC = () => {
@@ -187,7 +187,7 @@ export const QualityInspectionDetailPage: React.FC = () => {
                 </div>
                 <div>
                   <label className="block text-slate-600 dark:text-zinc-400 mb-1">Inspection Type</label>
-                  <select
+                  <Select
                     disabled={!isDraft}
                     value={inspectionType}
                     onChange={(e) => setInspectionType(e.target.value as QualityInspectionType)}
@@ -196,11 +196,11 @@ export const QualityInspectionDetailPage: React.FC = () => {
                     <option value="Incoming">Incoming</option>
                     <option value="Outgoing">Outgoing</option>
                     <option value="InProcess">In Process</option>
-                  </select>
+                  </Select>
                 </div>
                 <div>
                   <label className="block text-slate-600 dark:text-zinc-400 mb-1">Template</label>
-                  <select
+                  <Select
                     disabled={!isDraft}
                     value={qualityInspectionTemplateId}
                     onChange={(e) => setQualityInspectionTemplateId(e.target.value)}
@@ -210,7 +210,7 @@ export const QualityInspectionDetailPage: React.FC = () => {
                     {templates.map((t) => (
                       <option key={t.id} value={t.id}>{t.templateName}</option>
                     ))}
-                  </select>
+                  </Select>
                 </div>
               </div>
 
@@ -334,7 +334,7 @@ export const QualityInspectionDetailPage: React.FC = () => {
                           />
                         </td>
                         <td className="py-1.5 px-2">
-                          <select
+                          <Select
                             disabled={!isDraft}
                             value={r.status}
                             onChange={(e) =>
@@ -346,7 +346,7 @@ export const QualityInspectionDetailPage: React.FC = () => {
                           >
                             <option value="Accepted">Accepted</option>
                             <option value="Rejected">Rejected</option>
-                          </select>
+                          </Select>
                         </td>
                       </tr>
                     ))}

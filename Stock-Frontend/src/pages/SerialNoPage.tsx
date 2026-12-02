@@ -1,3 +1,4 @@
+import { Select } from '../components/common';
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { MessageSquare, Heart, ChevronDown, X, FileText, ArrowUpDown } from 'lucide-react';
@@ -61,7 +62,7 @@ export const SerialNoPage: React.FC = () => {
 
           {/* Status Select */}
           <div className="relative w-32">
-            <select
+            <Select
               value={filterStatus}
               onChange={(e) => setFilterStatus(e.target.value)}
               className="w-full appearance-none bg-[#F4F5F7] dark:bg-[#1E1E22] text-slate-800 dark:text-zinc-200 text-xs px-2.5 py-1.5 rounded-md border border-transparent focus:border-slate-300 dark:focus:border-zinc-700 focus:bg-white dark:focus:bg-[#151518] outline-none transition-all cursor-pointer"
@@ -70,7 +71,7 @@ export const SerialNoPage: React.FC = () => {
               <option value="Active">Active</option>
               <option value="Delivered">Delivered</option>
               <option value="Expired">Expired</option>
-            </select>
+            </Select>
             <ArrowUpDown className="w-3 h-3 text-slate-400 pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2" />
           </div>
 

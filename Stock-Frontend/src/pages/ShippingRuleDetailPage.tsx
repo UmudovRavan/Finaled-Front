@@ -1,3 +1,4 @@
+import { Select } from '../components/common';
 import React, { useState, useEffect } from 'react';
 import { useParams } from 'react-router-dom';
 import { ChevronDown, ChevronUp, Plus, Trash2 } from 'lucide-react';
@@ -115,7 +116,7 @@ export const ShippingRuleDetailPage: React.FC = () => {
                   <label className="block text-slate-600 dark:text-zinc-300 mb-1.5 font-normal text-xs">
                     Shipping Rule Type
                   </label>
-                  <select
+                  <Select
                     value={formData.shippingRuleType ?? 'Selling'}
                     onChange={(e) =>
                       setFormData({
@@ -127,7 +128,7 @@ export const ShippingRuleDetailPage: React.FC = () => {
                   >
                     <option value="Selling">Selling</option>
                     <option value="Buying">Buying</option>
-                  </select>
+                  </Select>
                 </div>
               </div>
 
@@ -191,7 +192,7 @@ export const ShippingRuleDetailPage: React.FC = () => {
                     <label className="block text-slate-600 dark:text-zinc-300 mb-1.5 font-normal text-xs">
                       Calculate Based On
                     </label>
-                    <select
+                    <Select
                       value={formData.calculateBasedOn ?? 'Fixed'}
                       onChange={(e) =>
                         setFormData({
@@ -204,7 +205,7 @@ export const ShippingRuleDetailPage: React.FC = () => {
                       <option value="Fixed">Fixed</option>
                       <option value="Net Total">Net Total</option>
                       <option value="Net Weight">Net Weight</option>
-                    </select>
+                    </Select>
                   </div>
 
                   <div>

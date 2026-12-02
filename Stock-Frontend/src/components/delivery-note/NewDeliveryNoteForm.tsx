@@ -1,3 +1,4 @@
+import { Select } from '../common';
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import {
@@ -402,14 +403,14 @@ export const NewDeliveryNoteForm: React.FC<NewDeliveryNoteFormProps> = ({
                   Series <span className="text-rose-500">*</span>
                 </label>
                 <div className="relative">
-                  <select
+                  <Select
                     value={series}
                     onChange={(e) => setSeries(e.target.value)}
                     className="w-full px-3 py-1.5 rounded-lg bg-[#F3F4F6] dark:bg-[#202024] border border-transparent focus:border-slate-300 dark:focus:border-[#3F3F46] text-slate-900 dark:text-white text-xs appearance-none focus:outline-none font-medium"
                   >
                     <option value="MAT-DN-.YYYY.-">MAT-DN-.YYYY.-</option>
                     <option value="MAT-DN-RET-.YYYY.-">MAT-DN-RET-.YYYY.-</option>
-                  </select>
+                  </Select>
                   <ChevronsUpDown className="w-3.5 h-3.5 text-slate-400 absolute right-3 top-2 pointer-events-none" />
                 </div>
               </div>
@@ -1148,14 +1149,14 @@ export const NewDeliveryNoteForm: React.FC<NewDeliveryNoteFormProps> = ({
                       Apply Additional Discount On
                     </label>
                     <div className="relative">
-                      <select
+                      <Select
                         value={applyDiscountOn}
                         onChange={(e) => setApplyDiscountOn(e.target.value)}
                         className="w-full px-3 py-1.5 rounded-lg bg-[#F3F4F6] dark:bg-[#202024] border border-transparent focus:border-slate-300 dark:focus:border-[#3F3F46] text-slate-900 dark:text-white text-xs appearance-none focus:outline-none"
                       >
                         <option value="Grand Total">Grand Total</option>
                         <option value="Net Total">Net Total</option>
-                      </select>
+                      </Select>
                       <ChevronsUpDown className="w-3.5 h-3.5 text-slate-400 absolute right-3 top-2 pointer-events-none" />
                     </div>
                   </div>

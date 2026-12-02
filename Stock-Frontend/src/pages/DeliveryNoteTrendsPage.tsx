@@ -1,3 +1,4 @@
+import { Select } from '../components/common';
 import React, { useState, useMemo, useEffect, useCallback } from 'react';
 import { stockService } from '../api/stockService';
 
@@ -216,7 +217,7 @@ export const DeliveryNoteTrendsPage: React.FC = () => {
           {/* Period */}
           <div>
             <div className="relative">
-              <select
+              <Select
                 value={period}
                 onChange={(e) => setPeriod(e.target.value)}
                 className="w-full appearance-none bg-[#F4F5F7] dark:bg-[#1E1E22] text-slate-800 dark:text-zinc-200 text-xs px-2.5 py-1.5 rounded-md border border-transparent focus:border-slate-300 dark:focus:border-zinc-700 outline-none cursor-pointer pr-6 transition-all"
@@ -225,7 +226,7 @@ export const DeliveryNoteTrendsPage: React.FC = () => {
                 <option value="Quarterly">Quarterly</option>
                 <option value="Half-Yearly">Half-Yearly</option>
                 <option value="Yearly">Yearly</option>
-              </select>
+              </Select>
               <span className="absolute right-2 top-2 pointer-events-none text-slate-400 text-[10px]">
                 ↕
               </span>
@@ -235,7 +236,7 @@ export const DeliveryNoteTrendsPage: React.FC = () => {
           {/* Based On */}
           <div>
             <div className="relative">
-              <select
+              <Select
                 value={basedOn}
                 onChange={(e) => setBasedOn(e.target.value)}
                 className="w-full appearance-none bg-[#F4F5F7] dark:bg-[#1E1E22] text-slate-800 dark:text-zinc-200 text-xs px-2.5 py-1.5 rounded-md border border-transparent focus:border-slate-300 dark:focus:border-zinc-700 outline-none cursor-pointer pr-6 transition-all"
@@ -244,7 +245,7 @@ export const DeliveryNoteTrendsPage: React.FC = () => {
                 <option value="Item Group">Item Group</option>
                 <option value="Customer">Customer</option>
                 <option value="Customer Group">Customer Group</option>
-              </select>
+              </Select>
               <span className="absolute right-2 top-2 pointer-events-none text-slate-400 text-[10px]">
                 ↕
               </span>
@@ -254,7 +255,7 @@ export const DeliveryNoteTrendsPage: React.FC = () => {
           {/* Group By */}
           <div>
             <div className="relative">
-              <select
+              <Select
                 value={groupBy}
                 onChange={(e) => setGroupBy(e.target.value)}
                 className="w-full appearance-none bg-[#F4F5F7] dark:bg-[#1E1E22] text-slate-800 dark:text-zinc-200 text-xs px-2.5 py-1.5 rounded-md border border-transparent focus:border-slate-300 dark:focus:border-zinc-700 outline-none cursor-pointer pr-6 transition-all"
@@ -262,7 +263,7 @@ export const DeliveryNoteTrendsPage: React.FC = () => {
                 <option value="">Group By</option>
                 <option value="Item Group">Item Group</option>
                 <option value="Customer">Customer</option>
-              </select>
+              </Select>
               <span className="absolute right-2 top-2 pointer-events-none text-slate-400 text-[10px]">
                 ↕
               </span>

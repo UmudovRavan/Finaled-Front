@@ -1,3 +1,4 @@
+import { Select } from '../components/common';
 // Landed Cost Voucher Detail Page (Frappe ERP 1:1)
 import React, { useState, useEffect } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
@@ -443,7 +444,7 @@ export const LandedCostVoucherDetailPage: React.FC = () => {
                         <td className="py-2 px-2.5 text-slate-400">{idx + 1}</td>
                         <td className="py-2 px-2.5">
                           {editingVoucherId === v.id ? (
-                            <select
+                            <Select
                               value={v.receiptDocumentType}
                               onChange={(e) =>
                                 handleVoucherChange(
@@ -456,7 +457,7 @@ export const LandedCostVoucherDetailPage: React.FC = () => {
                             >
                               <option value="Purchase Receipt">Purchase Receipt</option>
                               <option value="Purchase Invoice">Purchase Invoice</option>
-                            </select>
+                            </Select>
                           ) : (
                             <div
                               onClick={() => setEditingVoucherId(v.id)}
@@ -969,7 +970,7 @@ export const LandedCostVoucherDetailPage: React.FC = () => {
                       Distribute Charges Based On <span className="text-red-500">*</span>
                     </label>
                     <div className="relative">
-                      <select
+                      <Select
                         value={distributeChargesBasedOn}
                         onChange={(e) =>
                           setDistributeChargesBasedOn(
@@ -981,7 +982,7 @@ export const LandedCostVoucherDetailPage: React.FC = () => {
                         <option value="Qty">Qty</option>
                         <option value="Amount">Amount</option>
                         <option value="Distribute Manually">Distribute Manually</option>
-                      </select>
+                      </Select>
                       <ChevronsUpDown className="w-3.5 h-3.5 text-slate-400 absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none" />
                     </div>
                   </div>

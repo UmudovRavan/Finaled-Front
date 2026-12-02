@@ -1,3 +1,4 @@
+import { Select } from '../components/common';
 import React, { useState, useMemo, useEffect, useCallback } from 'react';
 import { ChevronsUpDown } from 'lucide-react';
 import { stockService } from '../api/stockService';
@@ -106,7 +107,7 @@ export const SerialNoLedgerReportPage: React.FC = () => {
         <div className="px-6 py-4 flex flex-wrap items-center gap-3 border-b border-slate-100 dark:border-[#1E1E22]">
           {/* Mandatory Item Code Selector */}
           <div className="relative">
-            <select
+            <Select
               value={itemCode}
               onChange={(e) => setItemCode(e.target.value)}
               className="appearance-none w-44 h-8 px-3 pr-8 text-xs rounded-lg bg-slate-100 dark:bg-[#1E1E22] border border-transparent dark:border-[#2E2E33] text-slate-800 dark:text-zinc-100 outline-none focus:border-slate-300 dark:focus:border-[#3E3E44] cursor-pointer"
@@ -117,7 +118,7 @@ export const SerialNoLedgerReportPage: React.FC = () => {
                   {item.label}
                 </option>
               ))}
-            </select>
+            </Select>
             <ChevronsUpDown className="w-3.5 h-3.5 text-slate-400 absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none" />
           </div>
 

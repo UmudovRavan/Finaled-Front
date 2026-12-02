@@ -1,3 +1,4 @@
+import { Select } from '../common';
 import React, { useState, useRef, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import {
@@ -364,14 +365,14 @@ export const NewPurchaseReceiptForm: React.FC<NewPurchaseReceiptFormProps> = ({
                   Series <span className="text-rose-500">*</span>
                 </label>
                 <div className="relative">
-                  <select
+                  <Select
                     value={series}
                     onChange={(e) => setSeries(e.target.value)}
                     className="w-full px-3 py-1.5 rounded-lg bg-slate-50 dark:bg-[#202024] border border-slate-200 dark:border-[#27272A] text-slate-900 dark:text-white text-xs appearance-none focus:outline-none focus:ring-1 focus:ring-slate-400 font-mono"
                   >
                     <option value="MAT-PRE-.YYYY.-">MAT-PRE-.YYYY.-</option>
                     <option value="PR-REC-.YYYY.-">PR-REC-.YYYY.-</option>
-                  </select>
+                  </Select>
                   <ChevronsUpDown className="w-3.5 h-3.5 text-slate-400 absolute right-3 top-2.5 pointer-events-none" />
                 </div>
               </div>
@@ -1096,14 +1097,14 @@ export const NewPurchaseReceiptForm: React.FC<NewPurchaseReceiptFormProps> = ({
                       Apply Additional Discount On
                     </label>
                     <div className="relative">
-                      <select
+                      <Select
                         value={applyDiscountOn}
                         onChange={(e) => setApplyDiscountOn(e.target.value)}
                         className="w-full px-3 py-1.5 rounded-lg bg-white dark:bg-[#18181B] border border-slate-200 dark:border-[#27272A] text-slate-900 dark:text-white text-xs appearance-none focus:outline-none focus:ring-1 focus:ring-slate-400"
                       >
                         <option value="Grand Total">Grand Total</option>
                         <option value="Net Total">Net Total</option>
-                      </select>
+                      </Select>
                       <ChevronsUpDown className="w-3.5 h-3.5 text-slate-400 absolute right-3 top-2.5 pointer-events-none" />
                     </div>
                   </div>

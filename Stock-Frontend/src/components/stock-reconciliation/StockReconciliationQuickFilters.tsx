@@ -1,3 +1,4 @@
+import { Select } from '../common';
 import React, { useState, useRef, useEffect } from 'react';
 import { SlidersHorizontal, ArrowUpDown, X, Plus, Check } from 'lucide-react';
 import { useStockReconciliation } from '../../context';
@@ -199,7 +200,7 @@ export const StockReconciliationQuickFilters: React.FC = () => {
               <div className="space-y-2 max-h-60 overflow-y-auto">
                 {draftRules.map((rule) => (
                   <div key={rule.id} className="flex items-center gap-2">
-                    <select
+                    <Select
                       value={rule.field}
                       onChange={(e) =>
                         setDraftRules((prev) =>
@@ -215,9 +216,9 @@ export const StockReconciliationQuickFilters: React.FC = () => {
                           {f}
                         </option>
                       ))}
-                    </select>
+                    </Select>
 
-                    <select
+                    <Select
                       value={rule.operator}
                       onChange={(e) =>
                         setDraftRules((prev) =>
@@ -234,7 +235,7 @@ export const StockReconciliationQuickFilters: React.FC = () => {
                       <option value="Like">Like</option>
                       <option value="!=">!=</option>
                       <option value="In">In</option>
-                    </select>
+                    </Select>
 
                     <input
                       type="text"

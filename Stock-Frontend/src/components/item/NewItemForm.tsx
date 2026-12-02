@@ -1,3 +1,4 @@
+import { Select } from '../common';
 import React, { useState, useEffect } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
 import {
@@ -1187,7 +1188,7 @@ export const NewItemForm: React.FC = () => {
                     <HelpCircle className="w-3.5 h-3.5 text-slate-400 stroke-[1.75]" />
                   </label>
                   <div className="relative">
-                    <select
+                    <Select
                       value={valuationMethod}
                       onChange={(e) => setValuationMethod(e.target.value)}
                       className="w-full h-8 pl-3 pr-8 bg-[#F4F5F7] dark:bg-[#202024] hover:bg-[#EBEEF2] dark:hover:bg-[#27272A] focus:bg-white dark:focus:bg-[#18181B] text-slate-900 dark:text-white rounded-lg border border-transparent focus:border-slate-300 dark:focus:border-[#2E2E33] outline-none text-xs transition-colors appearance-none cursor-pointer"
@@ -1196,7 +1197,7 @@ export const NewItemForm: React.FC = () => {
                       <option value="FIFO">FIFO</option>
                       <option value="Moving Average">Moving Average</option>
                       <option value="LIFO">LIFO</option>
-                    </select>
+                    </Select>
                     <ChevronsUpDown className="w-3.5 h-3.5 text-slate-400 absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none" />
                   </div>
                 </div>
@@ -1242,7 +1243,7 @@ export const NewItemForm: React.FC = () => {
                       Default Material Request Type
                     </label>
                     <div className="relative">
-                      <select
+                      <Select
                         value={defaultMaterialRequestType}
                         onChange={(e) => setDefaultMaterialRequestType(e.target.value)}
                         className="w-full h-8 pl-3 pr-8 bg-[#F4F5F7] dark:bg-[#202024] hover:bg-[#EBEEF2] dark:hover:bg-[#27272A] focus:bg-white dark:focus:bg-[#18181B] text-slate-900 dark:text-white rounded-lg border border-transparent focus:border-slate-300 dark:focus:border-[#2E2E33] outline-none text-xs transition-colors appearance-none cursor-pointer"
@@ -1252,7 +1253,7 @@ export const NewItemForm: React.FC = () => {
                         <option value="Material Issue">Material Issue</option>
                         <option value="Manufacture">Manufacture</option>
                         <option value="Customer Provided">Customer Provided</option>
-                      </select>
+                      </Select>
                       <ChevronsUpDown className="w-3.5 h-3.5 text-slate-400 absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none" />
                     </div>
                   </div>
@@ -2181,7 +2182,7 @@ export const NewItemForm: React.FC = () => {
                 <label className="block text-slate-700 dark:text-zinc-300 font-medium mb-1.5">
                   Quality Inspection Template
                 </label>
-                <select
+                <Select
                   value={qualityInspectionTemplate}
                   onChange={(e) => setQualityInspectionTemplate(e.target.value)}
                   className="w-full h-8 px-3 bg-[#F4F5F7] dark:bg-[#202024] hover:bg-[#EBEEF2] dark:hover:bg-[#27272A] focus:bg-white dark:focus:bg-[#18181B] text-slate-900 dark:text-white rounded-lg border border-transparent focus:border-slate-300 dark:focus:border-[#2E2E33] outline-none text-xs transition-colors cursor-pointer"
@@ -2192,7 +2193,7 @@ export const NewItemForm: React.FC = () => {
                       {t.templateName}
                     </option>
                   ))}
-                </select>
+                </Select>
               </div>
             </div>
           </div>

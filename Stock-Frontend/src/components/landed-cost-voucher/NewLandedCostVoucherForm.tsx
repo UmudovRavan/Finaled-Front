@@ -1,3 +1,4 @@
+import { Select } from '../common';
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import {
@@ -256,13 +257,13 @@ export const NewLandedCostVoucherForm: React.FC = () => {
               Series <span className="text-red-500">*</span>
             </label>
             <div className="relative">
-              <select
+              <Select
                 value={series}
                 onChange={(e) => setSeries(e.target.value)}
                 className="w-full appearance-none bg-[#F3F4F6] dark:bg-[#202024] px-3 py-1.5 pr-8 rounded-lg text-slate-800 dark:text-zinc-200 border border-transparent focus:border-slate-300 dark:focus:border-[#2E2E33] outline-none text-xs cursor-pointer"
               >
                 <option value="MAT-LCV-.YYYY.-">MAT-LCV-.YYYY.-</option>
-              </select>
+              </Select>
               <ChevronsUpDown className="w-3.5 h-3.5 text-slate-400 absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none" />
             </div>
           </div>
@@ -368,7 +369,7 @@ export const NewLandedCostVoucherForm: React.FC = () => {
                     </td>
                     <td className="py-2 px-2.5">
                       {isEditing ? (
-                        <select
+                        <Select
                           value={v.receiptDocumentType}
                           onChange={(e) =>
                             handleVoucherChange(
@@ -381,7 +382,7 @@ export const NewLandedCostVoucherForm: React.FC = () => {
                         >
                           <option value="Purchase Receipt">Purchase Receipt</option>
                           <option value="Purchase Invoice">Purchase Invoice</option>
-                        </select>
+                        </Select>
                       ) : (
                         <div
                           onClick={() => setEditingVoucherId(v.id)}
@@ -967,7 +968,7 @@ export const NewLandedCostVoucherForm: React.FC = () => {
               Distribute Charges Based On <span className="text-red-500">*</span>
             </label>
             <div className="relative">
-              <select
+              <Select
                 value={distributeChargesBasedOn}
                 onChange={(e) =>
                   setDistributeChargesBasedOn(
@@ -979,7 +980,7 @@ export const NewLandedCostVoucherForm: React.FC = () => {
                 <option value="Qty">Qty</option>
                 <option value="Amount">Amount</option>
                 <option value="Distribute Manually">Distribute Manually</option>
-              </select>
+              </Select>
               <ChevronsUpDown className="w-3.5 h-3.5 text-slate-400 absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none" />
             </div>
           </div>

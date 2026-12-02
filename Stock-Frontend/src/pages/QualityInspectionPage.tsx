@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { Plus, ClipboardCheck } from 'lucide-react';
 import { useQualityInspection } from '../context';
 import { stockService } from '../api';
-import { BulkActionMenu } from '../components/common';
+import { BulkActionMenu, Select } from '../components/common';
 
 export const QualityInspectionPage: React.FC = () => {
   const {
@@ -52,7 +52,7 @@ export const QualityInspectionPage: React.FC = () => {
             placeholder="Search ID, Item, Reference..."
             className="w-56 bg-[#F4F5F7] dark:bg-[#1E1E22] text-slate-800 dark:text-zinc-200 px-3 py-1.5 rounded-lg outline-none text-xs"
           />
-          <select
+          <Select
             value={filterStatus}
             onChange={(e) => setFilterStatus(e.target.value)}
             className="bg-[#F4F5F7] dark:bg-[#1E1E22] text-slate-800 dark:text-zinc-200 px-3 py-1.5 rounded-lg outline-none text-xs"
@@ -62,7 +62,7 @@ export const QualityInspectionPage: React.FC = () => {
             <option value="Accepted">Accepted</option>
             <option value="Rejected">Rejected</option>
             <option value="Cancelled">Cancelled</option>
-          </select>
+          </Select>
         </div>
 
         <BulkActionMenu

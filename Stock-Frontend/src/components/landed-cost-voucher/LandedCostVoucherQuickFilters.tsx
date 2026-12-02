@@ -1,3 +1,4 @@
+import { Select } from '../common';
 import React, { useState, useRef, useEffect } from 'react';
 import { SlidersHorizontal, ArrowUpDown, X, Plus, Check } from 'lucide-react';
 import { useLandedCostVoucher } from '../../context';
@@ -198,7 +199,7 @@ export const LandedCostVoucherQuickFilters: React.FC = () => {
               <div className="space-y-2 max-h-60 overflow-y-auto">
                 {draftRules.map((rule) => (
                   <div key={rule.id} className="flex items-center gap-1.5">
-                    <select
+                    <Select
                       value={rule.field}
                       onChange={(e) =>
                         setDraftRules((prev) =>
@@ -216,9 +217,9 @@ export const LandedCostVoucherQuickFilters: React.FC = () => {
                           {f}
                         </option>
                       ))}
-                    </select>
+                    </Select>
 
-                    <select
+                    <Select
                       value={rule.operator}
                       onChange={(e) =>
                         setDraftRules((prev) =>
@@ -237,7 +238,7 @@ export const LandedCostVoucherQuickFilters: React.FC = () => {
                       <option value="Equals">Equals</option>
                       <option value="Like">Like</option>
                       <option value="!=">!=</option>
-                    </select>
+                    </Select>
 
                     <input
                       type="text"

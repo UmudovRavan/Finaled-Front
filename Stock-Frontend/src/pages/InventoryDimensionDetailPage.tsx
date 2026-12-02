@@ -1,3 +1,4 @@
+import { Select } from '../components/common';
 import React, { useState, useEffect } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { ChevronDown, ChevronUp, Plus } from 'lucide-react';
@@ -196,7 +197,7 @@ export const InventoryDimensionDetailPage: React.FC = () => {
                 <label className="block text-slate-600 dark:text-zinc-300 mb-1.5 font-normal text-xs">
                   Fetch Value From
                 </label>
-                <select
+                <Select
                   value={formData.fetchValueFrom ?? ''}
                   onChange={(e) =>
                     setFormData({ ...formData, fetchValueFrom: e.target.value })
@@ -209,7 +210,7 @@ export const InventoryDimensionDetailPage: React.FC = () => {
                   <option value="target_warehouse">target_warehouse</option>
                   <option value="cost_center">cost_center</option>
                   <option value="project">project</option>
-                </select>
+                </Select>
                 <p className="text-[11px] text-slate-400 dark:text-zinc-500 mt-1.5">
                   Set fieldname from which you want to fetch the data from the parent form.
                 </p>

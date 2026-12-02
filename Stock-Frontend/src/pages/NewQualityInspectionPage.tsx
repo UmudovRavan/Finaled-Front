@@ -1,3 +1,4 @@
+import { Select } from '../components/common';
 import React, { useState, useEffect } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { Plus, Trash2 } from 'lucide-react';
@@ -115,7 +116,7 @@ export const NewQualityInspectionPage: React.FC = () => {
             </div>
             <div>
               <label className="block text-slate-600 dark:text-zinc-400 mb-1">Inspection Type *</label>
-              <select
+              <Select
                 value={inspectionType}
                 onChange={(e) => setInspectionType(e.target.value as QualityInspectionType)}
                 className="w-full bg-[#F4F5F7] dark:bg-[#202024] text-slate-800 dark:text-zinc-200 px-3 py-2 rounded-lg outline-none"
@@ -123,11 +124,11 @@ export const NewQualityInspectionPage: React.FC = () => {
                 <option value="Incoming">Incoming</option>
                 <option value="Outgoing">Outgoing</option>
                 <option value="InProcess">In Process</option>
-              </select>
+              </Select>
             </div>
             <div>
               <label className="block text-slate-600 dark:text-zinc-400 mb-1">Quality Inspection Template</label>
-              <select
+              <Select
                 value={qualityInspectionTemplateId}
                 onChange={(e) => setQualityInspectionTemplateId(e.target.value)}
                 className="w-full bg-[#F4F5F7] dark:bg-[#202024] text-slate-800 dark:text-zinc-200 px-3 py-2 rounded-lg outline-none"
@@ -136,14 +137,14 @@ export const NewQualityInspectionPage: React.FC = () => {
                 {templates.map((t) => (
                   <option key={t.id} value={t.id}>{t.templateName}</option>
                 ))}
-              </select>
+              </Select>
             </div>
           </div>
 
           <div className="space-y-4">
             <div>
               <label className="block text-slate-600 dark:text-zinc-400 mb-1">Reference Type</label>
-              <select
+              <Select
                 value={referenceType}
                 onChange={(e) => setReferenceType(e.target.value)}
                 className="w-full bg-[#F4F5F7] dark:bg-[#202024] text-slate-800 dark:text-zinc-200 px-3 py-2 rounded-lg outline-none"
@@ -152,7 +153,7 @@ export const NewQualityInspectionPage: React.FC = () => {
                 <option value="Purchase Receipt">Purchase Receipt</option>
                 <option value="Delivery Note">Delivery Note</option>
                 <option value="Stock Entry">Stock Entry</option>
-              </select>
+              </Select>
             </div>
             <div>
               <label className="block text-slate-600 dark:text-zinc-400 mb-1">Reference Document No</label>
@@ -291,7 +292,7 @@ export const NewQualityInspectionPage: React.FC = () => {
                       />
                     </td>
                     <td className="py-1.5 px-2">
-                      <select
+                      <Select
                         value={r.status}
                         onChange={(e) =>
                           setReadings((prev) =>
@@ -302,7 +303,7 @@ export const NewQualityInspectionPage: React.FC = () => {
                       >
                         <option value="Accepted">Accepted</option>
                         <option value="Rejected">Rejected</option>
-                      </select>
+                      </Select>
                     </td>
                     <td className="py-1.5 px-2 text-center">
                       <button

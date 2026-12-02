@@ -6,4 +6,5 @@ export * from './DocumentSidebarMeta';
 export * from './UploadAttachmentModal';
 export * from './ShareDocumentModal';
 export * from './BulkActionMenu';
+export * from './PremiumSelect';
 

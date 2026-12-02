@@ -499,6 +499,7 @@ export const translations = {
       crmAppName: 'Altensor CRM',
       accountingAppName: 'Accounting',
       stockAppName: 'Stock',
+      buyingAppName: 'Buying',
       authAppName: 'Auth Service'
     },
     settings: {
@@ -1029,6 +1030,7 @@ export const translations = {
       crmAppName: 'Altensor CRM',
       accountingAppName: 'Accounting',
       stockAppName: 'Stock',
+      buyingAppName: 'Buying',
       authAppName: 'Auth Service'
     },
     settings: {
@@ -1559,6 +1561,7 @@ export const translations = {
       crmAppName: 'Altensor CRM',
       accountingAppName: 'Accounting',
       stockAppName: 'Stock',
+      buyingAppName: 'Buying',
       authAppName: 'Auth Service'
     },
     settings: {

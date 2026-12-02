@@ -15,6 +15,7 @@ import taskManagementLogo from '../assets/Task-Management-Logo.svg';
 import altensorCrmLogo from '../assets/Altensor_CRM_Logo.svg';
 import accountingLogo from '../assets/Accounting-Logo.png';
 import stockLogo from '../assets/Stock-Logo.svg';
+import buyingLogo from '../assets/Buying-Logo.svg';
 import { useTheme } from '../context/ThemeContext';
 import { useAuth } from '../context/AuthContext';
 import { useLanguage } from '../context/LanguageContext';
@@ -48,6 +49,13 @@ const appsList = [
     logo: stockLogo,
     externalRoute: import.meta.env.VITE_STOCK_WEB_URL || 'https://stock.altensor.com',
     requiredModule: 'stock'
+  },
+  {
+    id: 'buying',
+    name: 'Buying',
+    logo: buyingLogo,
+    externalRoute: import.meta.env.VITE_BUYING_WEB_URL || 'https://buying.altensor.com',
+    requiredModule: 'buying'
   }
 ];
 
@@ -76,6 +84,7 @@ const DesktopPage = () => {
     if (item.id === 'crm') return t('desktop.crmAppName', {}, item.name);
     if (item.id === 'accounting') return t('desktop.accountingAppName', {}, item.name);
     if (item.id === 'stock') return t('desktop.stockAppName', {}, item.name);
+    if (item.id === 'buying') return t('desktop.buyingAppName', {}, item.name);
     if (item.id === 'auth') return t('desktop.authAppName', {}, item.name);
     return item.name;
   };
@@ -116,7 +125,12 @@ const DesktopPage = () => {
   const activeUser = userData || user || getCurrentUser();
   const userModules = (activeUser?.modules || []).map((m) => String(m).trim().toLowerCase());
   const userRoles = (activeUser?.roles || []).map((r) => String(r).trim().toLowerCase());
-  const isAdmin = userRoles.includes('admin') || userRoles.includes('superadmin') || userRoles.includes('owner');
+  const isAdmin =
+    userRoles.includes('admin') ||
+    userRoles.includes('superadmin') ||
+    userRoles.includes('platformsuperadmin') ||
+    userRoles.includes('tenantadmin') ||
+    userRoles.includes('owner');
 
   const hasAccessToApp = (app) => {
     if (!app.requiredModule) return true;
@@ -129,6 +143,7 @@ const DesktopPage = () => {
       if (target === 'crm' && m === 'crm') return true;
       if (target === 'accounting' && (m === 'acc' || m === 'account' || m === 'accounting')) return true;
       if (target === 'stock' && (m === 'stock' || m === 'stocks' || m === 'inventory' || m === 'anbar')) return true;
+      if (target === 'buying' && (m === 'buying' || m === 'buy' || m === 'procurement' || m === 'satinalma')) return true;
       if (target === 'auth' && (m === 'auth' || m === 'authorization' || m === 'identity')) return true;
       return false;
     });

@@ -1,3 +1,4 @@
+import { Select } from '../components/common';
 import React, { useState, useMemo, useEffect, useCallback } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import { stockService } from '../api/stockService';
@@ -276,7 +277,7 @@ export const StockBalanceReportPage: React.FC = () => {
 
           <div>
             <div className="relative">
-              <select
+              <Select
                 value={currency}
                 onChange={(e) => setCurrency(e.target.value)}
                 className="w-full appearance-none bg-[#F4F5F7] dark:bg-[#1E1E22] text-slate-800 dark:text-zinc-200 text-xs px-2.5 py-1.5 rounded-md border border-transparent focus:border-slate-300 dark:focus:border-zinc-700 outline-none cursor-pointer pr-6 transition-all"
@@ -285,7 +286,7 @@ export const StockBalanceReportPage: React.FC = () => {
                 <option value="USD">USD ($)</option>
                 <option value="EUR">EUR (€)</option>
                 <option value="AZN">AZN (₼)</option>
-              </select>
+              </Select>
               <span className="absolute right-2 top-2 pointer-events-none text-slate-400 text-[10px]">
                 ↕
               </span>

@@ -1,3 +1,4 @@
+import { Select } from '../components/common';
 import React, { useState, useEffect } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import {
@@ -326,7 +327,7 @@ export const StockReconciliationDetailPage: React.FC = () => {
                     Purpose <span className="text-red-500">*</span>
                   </label>
                   <div className="relative">
-                    <select
+                    <Select
                       value={purpose}
                       onChange={(e) =>
                         setPurpose(e.target.value as StockReconciliationPurpose)
@@ -335,7 +336,7 @@ export const StockReconciliationDetailPage: React.FC = () => {
                     >
                       <option value="Opening Stock">Opening Stock</option>
                       <option value="Stock Reconciliation">Stock Reconciliation</option>
-                    </select>
+                    </Select>
                     <ChevronsUpDown className="w-3.5 h-3.5 text-slate-400 absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none" />
                   </div>
                 </div>

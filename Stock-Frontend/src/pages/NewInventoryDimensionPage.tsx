@@ -1,3 +1,4 @@
+import { Select } from '../components/common';
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useInventoryDimension } from '../context';
@@ -168,7 +169,7 @@ export const NewInventoryDimensionPage: React.FC = () => {
               <label className="block text-slate-600 dark:text-zinc-300 mb-1.5 font-normal text-xs">
                 Fetch Value From
               </label>
-              <select
+              <Select
                 value={fetchValueFrom}
                 onChange={(e) => setFetchValueFrom(e.target.value)}
                 className="w-full bg-[#F4F5F7] dark:bg-[#1E1E22] text-slate-800 dark:text-zinc-200 text-xs px-3 py-2 rounded-lg border border-transparent focus:border-slate-300 dark:focus:border-zinc-700 focus:bg-white dark:focus:bg-[#151518] outline-none transition-all cursor-pointer"
@@ -179,7 +180,7 @@ export const NewInventoryDimensionPage: React.FC = () => {
                 <option value="target_warehouse">target_warehouse</option>
                 <option value="cost_center">cost_center</option>
                 <option value="project">project</option>
-              </select>
+              </Select>
               <p className="text-[11px] text-slate-400 dark:text-zinc-500 mt-1.5">
                 Set fieldname from which you want to fetch the data from the parent form.
               </p>

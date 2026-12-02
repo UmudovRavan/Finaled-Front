@@ -1,3 +1,4 @@
+import { Select } from '../components/common';
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { MessageSquare, Heart, ChevronDown, X, FileText, Plus } from 'lucide-react';
@@ -58,7 +59,7 @@ export const DeliveryTripPage: React.FC = () => {
 
           {/* Status ↕ Select */}
           <div className="relative w-36">
-            <select
+            <Select
               value={filterStatus}
               onChange={(e) => setFilterStatus(e.target.value)}
               className="w-full bg-[#F4F5F7] dark:bg-[#1E1E22] text-slate-800 dark:text-zinc-200 text-xs px-2.5 py-1.5 rounded-md border border-transparent focus:border-slate-300 dark:focus:border-zinc-700 focus:bg-white dark:focus:bg-[#151518] outline-none transition-all cursor-pointer"
@@ -68,7 +69,7 @@ export const DeliveryTripPage: React.FC = () => {
               <option value="In Transit">In Transit</option>
               <option value="Completed">Completed</option>
               <option value="Cancelled">Cancelled</option>
-            </select>
+            </Select>
           </div>
 
           {/* Filter ✕ Button */}

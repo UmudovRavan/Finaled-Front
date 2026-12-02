@@ -1,3 +1,4 @@
+import { Select } from '../components/common';
 import React, { useState, useEffect } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import {
@@ -360,7 +361,7 @@ export const PickListDetailPage: React.FC = () => {
                         Purpose
                       </label>
                       <div className="relative">
-                        <select
+                        <Select
                           value={purpose}
                           onChange={(e) => setPurpose(e.target.value as PickListPurpose)}
                           className="w-full appearance-none px-3 py-1.5 rounded-md bg-slate-100/80 dark:bg-[#1E1E22] border border-transparent focus:border-slate-300 dark:focus:border-[#2E2E33] text-slate-900 dark:text-white text-xs font-medium focus:outline-none pr-8 cursor-pointer"
@@ -370,7 +371,7 @@ export const PickListDetailPage: React.FC = () => {
                             Material Transfer for Manufacture
                           </option>
                           <option value="Material Transfer">Material Transfer</option>
-                        </select>
+                        </Select>
                         <ChevronsUpDown className="w-3.5 h-3.5 text-slate-400 absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none" />
                       </div>
                     </div>

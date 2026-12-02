@@ -12,7 +12,7 @@ import {
 import { stockService } from '../api';
 import type { StockProduct, Warehouse } from '../types';
 import { formatCurrency } from '../utils';
-import { Modal, StockStatusBadge, Badge } from '../components/common';
+import { Modal, StockStatusBadge, Badge, Select } from '../components/common';
 import { useLanguage } from '../context';
 
 export const ProductsPage: React.FC = () => {
@@ -139,7 +139,7 @@ export const ProductsPage: React.FC = () => {
         </div>
 
         {/* Category Filter */}
-        <select
+        <Select
           value={selectedCategory}
           onChange={(e) => setSelectedCategory(e.target.value)}
           className="text-xs rounded-xl px-3 py-2.5 border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111827] text-slate-700 dark:text-slate-200 focus:outline-none focus:border-indigo-500"
@@ -148,10 +148,10 @@ export const ProductsPage: React.FC = () => {
           {categories.map((c) => (
             <option key={c} value={c}>{c}</option>
           ))}
-        </select>
+        </Select>
 
         {/* Warehouse Filter */}
-        <select
+        <Select
           value={selectedWarehouse}
           onChange={(e) => setSelectedWarehouse(e.target.value)}
           className="text-xs rounded-xl px-3 py-2.5 border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111827] text-slate-700 dark:text-slate-200 focus:outline-none focus:border-indigo-500"
@@ -160,7 +160,7 @@ export const ProductsPage: React.FC = () => {
           {warehouses.map((w) => (
             <option key={w.id} value={w.id}>{w.name}</option>
           ))}
-        </select>
+        </Select>
       </div>
 
       {/* Products Table */}
@@ -282,7 +282,7 @@ export const ProductsPage: React.FC = () => {
               <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
                 Saxlanılacaq Anbar
               </label>
-              <select
+              <Select
                 value={formData.warehouseId}
                 onChange={(e) => setFormData({ ...formData, warehouseId: e.target.value })}
                 className="w-full text-xs rounded-xl px-3 py-2 border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-[#161F30] text-slate-900 dark:text-white focus:outline-none focus:border-indigo-500"
@@ -290,7 +290,7 @@ export const ProductsPage: React.FC = () => {
                 {warehouses.map((w) => (
                   <option key={w.id} value={w.id}>{w.name}</option>
                 ))}
-              </select>
+              </Select>
             </div>
           </div>
 
@@ -321,7 +321,7 @@ export const ProductsPage: React.FC = () => {
               <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
                 Ölçü Vahidi
               </label>
-              <select
+              <Select
                 value={formData.unit}
                 onChange={(e) => setFormData({ ...formData, unit: e.target.value })}
                 className="w-full text-xs rounded-xl px-3 py-2 border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-[#161F30] text-slate-900 dark:text-white focus:outline-none focus:border-indigo-500"
@@ -332,7 +332,7 @@ export const ProductsPage: React.FC = () => {
                 <option value="metr">metr</option>
                 <option value="qutu">qutu</option>
                 <option value="bağlama">bağlama</option>
-              </select>
+              </Select>
             </div>
           </div>
 

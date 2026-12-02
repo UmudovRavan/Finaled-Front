@@ -1,3 +1,4 @@
+import { Select } from '../common';
 import React, { useState, useRef, useEffect } from 'react';
 import { SlidersHorizontal, ArrowUpDown, X, Plus, Check, ChevronsUpDown } from 'lucide-react';
 import { useMaterialRequest } from '../../context';
@@ -154,7 +155,7 @@ export const MaterialRequestQuickFilters: React.FC = () => {
 
         {/* 3. Purpose ↕ */}
         <div className="relative w-36">
-          <select
+          <Select
             value={quickFilters.purpose}
             onChange={(e) =>
               setQuickFilters((prev) => ({
@@ -170,7 +171,7 @@ export const MaterialRequestQuickFilters: React.FC = () => {
             <option value="Material Issue">Material Issue</option>
             <option value="Manufacture">Manufacture</option>
             <option value="Customer Provided">Customer Provided</option>
-          </select>
+          </Select>
           <ChevronsUpDown className="w-3 h-3 text-slate-400 absolute right-2 top-1/2 -translate-y-1/2 pointer-events-none" />
         </div>
 
@@ -192,7 +193,7 @@ export const MaterialRequestQuickFilters: React.FC = () => {
 
         {/* 5. Status ↕ */}
         <div className="relative w-36">
-          <select
+          <Select
             value={quickFilters.status}
             onChange={(e) =>
               setQuickFilters((prev) => ({ ...prev, status: e.target.value }))
@@ -210,7 +211,7 @@ export const MaterialRequestQuickFilters: React.FC = () => {
             <option value="Issued">Issued</option>
             <option value="Transferred">Transferred</option>
             <option value="Received">Received</option>
-          </select>
+          </Select>
           <ChevronsUpDown className="w-3 h-3 text-slate-400 absolute right-2 top-1/2 -translate-y-1/2 pointer-events-none" />
         </div>
       </div>
@@ -252,7 +253,7 @@ export const MaterialRequestQuickFilters: React.FC = () => {
               <div className="space-y-2 max-h-60 overflow-y-auto">
                 {draftRules.map((rule) => (
                   <div key={rule.id} className="flex items-center gap-2">
-                    <select
+                    <Select
                       value={rule.field}
                       onChange={(e) =>
                         setDraftRules((prev) =>
@@ -268,9 +269,9 @@ export const MaterialRequestQuickFilters: React.FC = () => {
                           {f}
                         </option>
                       ))}
-                    </select>
+                    </Select>
 
-                    <select
+                    <Select
                       value={rule.operator}
                       onChange={(e) =>
                         setDraftRules((prev) =>
@@ -287,7 +288,7 @@ export const MaterialRequestQuickFilters: React.FC = () => {
                       <option value="Like">Like</option>
                       <option value="!=">!=</option>
                       <option value="In">In</option>
-                    </select>
+                    </Select>
 
                     <input
                       type="text"

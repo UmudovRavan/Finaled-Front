@@ -1,3 +1,4 @@
+import { Select } from '../common';
 import React, { useState, useRef, useEffect } from 'react';
 import { SlidersHorizontal, ArrowUpDown, X, Plus, Check } from 'lucide-react';
 import { usePurchaseReceipt } from '../../context';
@@ -185,7 +186,7 @@ export const PurchaseReceiptQuickFilters: React.FC = () => {
 
         {/* 4. Status ↕ */}
         <div className="w-32 sm:w-36">
-          <select
+          <Select
             value={quickFilters.status}
             onChange={(e) =>
               setQuickFilters((prev) => ({ ...prev, status: e.target.value }))
@@ -197,7 +198,7 @@ export const PurchaseReceiptQuickFilters: React.FC = () => {
             <option value="To Bill">To Bill</option>
             <option value="Completed">Completed</option>
             <option value="Cancelled">Cancelled</option>
-          </select>
+          </Select>
         </div>
       </div>
 
@@ -238,7 +239,7 @@ export const PurchaseReceiptQuickFilters: React.FC = () => {
               <div className="space-y-3 relative z-10">
                 {draftRules.map((rule) => (
                   <div key={rule.id} className="flex items-center gap-2">
-                    <select
+                    <Select
                       value={rule.field}
                       onChange={(e) =>
                         setDraftRules((prev) =>
@@ -254,9 +255,9 @@ export const PurchaseReceiptQuickFilters: React.FC = () => {
                           {f}
                         </option>
                       ))}
-                    </select>
+                    </Select>
 
-                    <select
+                    <Select
                       value={rule.operator}
                       onChange={(e) =>
                         setDraftRules((prev) =>
@@ -273,7 +274,7 @@ export const PurchaseReceiptQuickFilters: React.FC = () => {
                       <option value="Like">Like</option>
                       <option value="In">In</option>
                       <option value="!=">!=</option>
-                    </select>
+                    </Select>
 
                     <input
                       type="text"

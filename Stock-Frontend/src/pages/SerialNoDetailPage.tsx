@@ -1,3 +1,4 @@
+import { Select } from '../components/common';
 import React, { useState, useEffect } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { ChevronDown, ChevronUp, Plus, Trash2 } from 'lucide-react';
@@ -110,7 +111,7 @@ export const SerialNoDetailPage: React.FC = () => {
                 <label className="block text-slate-600 dark:text-zinc-400 mb-1.5 font-normal">
                   Status
                 </label>
-                <select
+                <Select
                   value={formData.status ?? 'Active'}
                   onChange={(e) => setFormData({ ...formData, status: e.target.value as any })}
                   className="w-full bg-[#F4F5F7] dark:bg-[#202024] text-slate-800 dark:text-zinc-200 px-3 py-2 rounded-lg border border-transparent focus:border-slate-300 dark:focus:border-zinc-700 focus:bg-white dark:focus:bg-[#151518] outline-none text-xs transition-all cursor-pointer"
@@ -118,7 +119,7 @@ export const SerialNoDetailPage: React.FC = () => {
                   <option value="Active">Active</option>
                   <option value="Delivered">Delivered</option>
                   <option value="Expired">Expired</option>
-                </select>
+                </Select>
               </div>
 
               <div>

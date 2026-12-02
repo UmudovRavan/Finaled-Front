@@ -1,3 +1,4 @@
+import { Select } from '../components/common';
 import React, { useState, useMemo, useEffect, useCallback } from 'react';
 import { Filter, X, Folder, ArrowUpDown, ChevronsUpDown, ChevronDown } from 'lucide-react';
 import { stockService } from '../api/stockService';
@@ -124,7 +125,7 @@ export const SerialNoWarrantyExpiryReportPage: React.FC = () => {
 
             {/* Status Select */}
             <div className="relative">
-              <select
+              <Select
                 value={statusFilter}
                 onChange={(e) => setStatusFilter(e.target.value)}
                 className="appearance-none w-32 h-7 px-2.5 pr-7 text-xs rounded-md bg-slate-100 dark:bg-[#1E1E22] border border-transparent dark:border-[#2E2E33] text-slate-500 dark:text-zinc-300 outline-none cursor-pointer"
@@ -134,7 +135,7 @@ export const SerialNoWarrantyExpiryReportPage: React.FC = () => {
                 <option value="Inactive">Inactive</option>
                 <option value="Delivered">Delivered</option>
                 <option value="Expired">Expired</option>
-              </select>
+              </Select>
               <ChevronsUpDown className="w-3 h-3 text-slate-400 absolute right-2 top-1/2 -translate-y-1/2 pointer-events-none" />
             </div>
 

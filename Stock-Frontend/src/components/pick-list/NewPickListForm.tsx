@@ -1,3 +1,4 @@
+import { Select } from '../common';
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import {
@@ -228,14 +229,14 @@ export const NewPickListForm: React.FC = () => {
                     Series <span className="text-rose-500">*</span>
                   </label>
                   <div className="relative">
-                    <select
+                    <Select
                       value={series}
                       onChange={(e) => setSeries(e.target.value)}
                       className="w-full appearance-none bg-[#F3F4F6] dark:bg-[#202024] px-3 py-1.5 rounded-lg text-slate-900 dark:text-white font-semibold outline-none focus:ring-1 focus:ring-slate-400"
                     >
                       <option value="STO-PICK-.YYYY.-">STO-PICK-.YYYY.-</option>
                       <option value="PICK-.YYYY.-">PICK-.YYYY.-</option>
-                    </select>
+                    </Select>
                     <ChevronsUpDown className="w-3.5 h-3.5 text-slate-400 absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none" />
                   </div>
                 </div>
@@ -245,7 +246,7 @@ export const NewPickListForm: React.FC = () => {
                     Purpose
                   </label>
                   <div className="relative">
-                    <select
+                    <Select
                       value={purpose}
                       onChange={(e) => setPurpose(e.target.value as PickListPurpose)}
                       className="w-full appearance-none bg-[#F3F4F6] dark:bg-[#202024] px-3 py-1.5 rounded-lg text-slate-800 dark:text-zinc-200 outline-none focus:ring-1 focus:ring-slate-400"
@@ -255,7 +256,7 @@ export const NewPickListForm: React.FC = () => {
                       </option>
                       <option value="Material Transfer">Material Transfer</option>
                       <option value="Delivery">Delivery</option>
-                    </select>
+                    </Select>
                     <ChevronsUpDown className="w-3.5 h-3.5 text-slate-400 absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none" />
                   </div>
                 </div>

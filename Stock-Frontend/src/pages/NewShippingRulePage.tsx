@@ -1,3 +1,4 @@
+import { Select } from '../components/common';
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Plus, Trash2 } from 'lucide-react';
@@ -104,14 +105,14 @@ export const NewShippingRulePage: React.FC = () => {
               <label className="block text-slate-600 dark:text-zinc-300 mb-1.5 font-normal text-xs">
                 Shipping Rule Type
               </label>
-              <select
+              <Select
                 value={shippingRuleType}
                 onChange={(e) => setShippingRuleType(e.target.value as ShippingRuleType)}
                 className="w-full bg-[#F4F5F7] dark:bg-[#1E1E22] text-slate-800 dark:text-zinc-200 text-xs px-3 py-2 rounded-lg border border-transparent focus:border-slate-300 dark:focus:border-zinc-700 focus:bg-white dark:focus:bg-[#151518] outline-none transition-all cursor-pointer"
               >
                 <option value="Selling">Selling</option>
                 <option value="Buying">Buying</option>
-              </select>
+              </Select>
             </div>
           </div>
 
@@ -170,7 +171,7 @@ export const NewShippingRulePage: React.FC = () => {
                 <label className="block text-slate-600 dark:text-zinc-300 mb-1.5 font-normal text-xs">
                   Calculate Based On
                 </label>
-                <select
+                <Select
                   value={calculateBasedOn}
                   onChange={(e) =>
                     setCalculateBasedOn(e.target.value as ShippingCalculateBasedOn)
@@ -180,7 +181,7 @@ export const NewShippingRulePage: React.FC = () => {
                   <option value="Fixed">Fixed</option>
                   <option value="Net Total">Net Total</option>
                   <option value="Net Weight">Net Weight</option>
-                </select>
+                </Select>
               </div>
 
               <div>

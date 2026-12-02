@@ -1,3 +1,4 @@
+import { Select } from '../components/common';
 import React, { useState, useEffect } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { ChevronDown, ChevronUp, Plus, Download, Upload, Trash2, Wand2 } from 'lucide-react';
@@ -163,13 +164,13 @@ export const SerialAndBatchBundleDetailPage: React.FC = () => {
                       <label className="block text-slate-600 dark:text-zinc-400 mb-1.5 font-normal">
                         Naming Series
                       </label>
-                      <select
+                      <Select
                         value={formData.namingSeries ?? 'SABB-.########'}
                         onChange={(e) => setFormData({ ...formData, namingSeries: e.target.value })}
                         className="w-full bg-[#F4F5F7] dark:bg-[#202024] text-slate-800 dark:text-zinc-200 px-3 py-2 rounded-lg border border-transparent focus:border-slate-300 dark:focus:border-zinc-700 focus:bg-white dark:focus:bg-[#151518] outline-none text-xs transition-all cursor-pointer"
                       >
                         <option value="SABB-.########">SABB-.########</option>
-                      </select>
+                      </Select>
                     </div>
 
                     <div>
@@ -241,14 +242,14 @@ export const SerialAndBatchBundleDetailPage: React.FC = () => {
                       <label className="block text-slate-600 dark:text-zinc-400 mb-1.5 font-normal">
                         Type of Transaction <span className="text-red-500">*</span>
                       </label>
-                      <select
+                      <Select
                         value={formData.typeOfTransaction ?? 'Inward'}
                         onChange={(e) => setFormData({ ...formData, typeOfTransaction: e.target.value as any })}
                         className="w-full bg-[#F4F5F7] dark:bg-[#202024] text-slate-800 dark:text-zinc-200 px-3 py-2 rounded-lg border border-transparent focus:border-slate-300 dark:focus:border-zinc-700 focus:bg-white dark:focus:bg-[#151518] outline-none text-xs transition-all cursor-pointer"
                       >
                         <option value="Inward">Inward</option>
                         <option value="Outward">Outward</option>
-                      </select>
+                      </Select>
                     </div>
                   </div>
                 </div>

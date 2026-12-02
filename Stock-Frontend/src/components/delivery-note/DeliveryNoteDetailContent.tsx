@@ -1,3 +1,4 @@
+import { Select } from '../common';
 import React, { useState } from 'react';
 import {
   ChevronRight,
@@ -992,14 +993,14 @@ export const DeliveryNoteDetailContent: React.FC<DeliveryNoteDetailContentProps>
                     Apply Additional Discount On
                   </label>
                   <div className="relative">
-                    <select
+                    <Select
                       value={applyDiscountOn}
                       onChange={(e) => setApplyDiscountOn(e.target.value)}
                       className="w-full appearance-none bg-[#F3F4F6] dark:bg-[#202024] px-3 py-1.5 rounded-lg text-slate-800 dark:text-zinc-200 outline-none"
                     >
                       <option value="Grand Total">Grand Total</option>
                       <option value="Net Total">Net Total</option>
-                    </select>
+                    </Select>
                     <ChevronsUpDown className="w-3.5 h-3.5 text-slate-400 absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none" />
                   </div>
                 </div>

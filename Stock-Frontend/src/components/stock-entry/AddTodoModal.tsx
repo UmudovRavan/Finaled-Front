@@ -1,3 +1,4 @@
+import { Select } from '../common';
 import React, { useState } from 'react';
 import {
   X,
@@ -138,7 +139,7 @@ export const AddTodoModal: React.FC<AddTodoModalProps> = ({
                 Priority
               </label>
               <div className="relative">
-                <select
+                <Select
                   value={priority}
                   onChange={(e) => setPriority(e.target.value)}
                   className="w-full appearance-none bg-[#F3F4F6] dark:bg-[#202024] text-slate-800 dark:text-zinc-200 px-3 py-2 pr-8 rounded-lg outline-none border border-transparent focus:border-slate-300 dark:focus:border-zinc-700 text-xs cursor-pointer"
@@ -147,7 +148,7 @@ export const AddTodoModal: React.FC<AddTodoModalProps> = ({
                   <option value="Medium">Medium</option>
                   <option value="High">High</option>
                   <option value="Urgent">Urgent</option>
-                </select>
+                </Select>
                 <ChevronsUpDown className="w-3.5 h-3.5 text-slate-400 absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none" />
               </div>
             </div>

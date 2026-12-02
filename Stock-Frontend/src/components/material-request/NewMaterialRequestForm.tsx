@@ -1,3 +1,4 @@
+import { Select } from '../common';
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import {
@@ -169,14 +170,14 @@ export const NewMaterialRequestForm: React.FC = () => {
                     Series <span className="text-rose-500">*</span>
                   </label>
                   <div className="relative">
-                    <select
+                    <Select
                       value={series}
                       onChange={(e) => setSeries(e.target.value)}
                       className="w-full appearance-none bg-[#F3F4F6] dark:bg-[#202024] px-3 py-1.5 rounded-lg text-slate-900 dark:text-white font-medium outline-none focus:ring-1 focus:ring-slate-400"
                     >
                       <option value="MAT-MR-.YYYY.-">MAT-MR-.YYYY.-</option>
                       <option value="MR-.YYYY.-">MR-.YYYY.-</option>
-                    </select>
+                    </Select>
                     <ChevronsUpDown className="w-3.5 h-3.5 text-slate-400 absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none" />
                   </div>
                 </div>
@@ -186,7 +187,7 @@ export const NewMaterialRequestForm: React.FC = () => {
                     Purpose <span className="text-rose-500">*</span>
                   </label>
                   <div className="relative">
-                    <select
+                    <Select
                       value={purpose}
                       onChange={(e) =>
                         setPurpose(e.target.value as MaterialRequestPurpose)
@@ -198,7 +199,7 @@ export const NewMaterialRequestForm: React.FC = () => {
                       <option value="Material Issue">Material Issue</option>
                       <option value="Manufacture">Manufacture</option>
                       <option value="Customer Provided">Customer Provided</option>
-                    </select>
+                    </Select>
                     <ChevronsUpDown className="w-3.5 h-3.5 text-slate-400 absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none" />
                   </div>
                 </div>
