@@ -12,8 +12,9 @@ export const MaterialRequestPage: React.FC = () => {
   const load = useCallback(async () => {
     try {
       setLoading(true);
-      const data = await buyingService.listSetupResource('transactions/material-requests').catch(() => []);
-      setRows(data as any);
+      setRows(await buyingService.getMaterialRequests());
+    } catch {
+      setRows([]);
     } finally {
       setLoading(false);
     }

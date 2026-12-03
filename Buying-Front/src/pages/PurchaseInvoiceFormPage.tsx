@@ -2,8 +2,9 @@ import React, { useEffect, useMemo, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { buyingService } from '../api';
 import { DocFormLayout, FormSection, ItemsTableEditor, TaxesTableEditor } from '../components/buying';
-import { CheckboxInput, SelectInput, TextInput } from '../components/buying/FormFields';
-import type { PurchaseInvoiceDto } from '../types';
+import { CheckboxInput, FieldWrapper, SelectInput, TextInput } from '../components/buying/FormFields';
+import { PremiumSelect } from '../components/common';
+import type { PurchaseInvoiceDto, SupplierDto } from '../types';
 import { formatCurrency, toast } from '../utils';
 
 const EMPTY_PI: Partial<PurchaseInvoiceDto> = {
@@ -40,16 +41,18 @@ export const PurchaseInvoiceFormPage: React.FC = () => {
   const [activeTab, setActiveTab] = useState('details');
   const [form, setForm] = useState<Partial<PurchaseInvoiceDto>>(EMPTY_PI);
   const [saving, setSaving] = useState(false);
+  const [suppliers, setSuppliers] = useState<SupplierDto[]>([]);
+
+  useEffect(() => {
+    buyingService.getSuppliers().then(setSuppliers).catch(() => {});
+  }, []);
 
   useEffect(() => {
     if (!isNew && id) {
       buyingService
-        .listSetupResource('transactions/purchase-invoices')
-        .then((list) => {
-          const found = list.find((r) => String(r.id) === String(id));
-          if (found) setForm(found as any);
-        })
-        .catch(() => {});
+        .getPurchaseInvoiceById(id)
+        .then(setForm)
+        .catch(() => toast.error('Xəta', 'Purchase Invoice yüklənə bilmədi.'));
     }
   }, [id, isNew]);
 
@@ -73,10 +76,10 @@ export const PurchaseInvoiceFormPage: React.FC = () => {
       setSaving(true);
       const payload = { ...form, ...totals };
       if (isNew) {
-        const created = await buyingService.createSetupResource('transactions/purchase-invoices', payload).catch(() => null);
-        if (created?.id) navigate(`/purchase-invoice/${created.id}`, { replace: true });
+        const created = await buyingService.createPurchaseInvoice(payload);
+        navigate(`/purchase-invoice/${created.id}`, { replace: true });
       } else if (id) {
-        await buyingService.updateSetupResource('transactions/purchase-invoices', id, payload).catch(() => null);
+        setForm(await buyingService.updatePurchaseInvoice(id, payload));
       }
     } finally {
       setSaving(false);
@@ -101,6 +104,22 @@ export const PurchaseInvoiceFormPage: React.FC = () => {
       onTabChange={setActiveTab}
       onSave={!isSubmitted ? handleSave : undefined}
       saving={saving}
+      onSubmit={
+        !isNew && form.status === 'Draft' && id
+          ? async () => {
+              await buyingService.submitPurchaseInvoice(id);
+              setForm(await buyingService.getPurchaseInvoiceById(id));
+            }
+          : undefined
+      }
+      onCancelDoc={
+        !isNew && isSubmitted && form.status !== 'Cancelled' && id
+          ? async () => {
+              await buyingService.cancelPurchaseInvoice(id);
+              setForm(await buyingService.getPurchaseInvoiceById(id));
+            }
+          : undefined
+      }
       getItemsOptions={
         !isSubmitted
           ? [
@@ -140,12 +159,30 @@ export const PurchaseInvoiceFormPage: React.FC = () => {
                 onChange={(v) => setForm({ ...form, namingSeries: v })}
                 options={['ACC-PINV-.YYYY.-', 'ACC-PINV-RET-.YYYY.-']}
               />
-              <TextInput
-                label="Supplier"
-                required
-                value={form.supplier}
-                onChange={(v) => setForm({ ...form, supplier: v, supplierName: v })}
-              />
+              {suppliers.length > 0 ? (
+                <FieldWrapper label="Supplier" required>
+                  <PremiumSelect
+                    disabled={!!isSubmitted}
+                    value={form.supplier || ''}
+                    onValueChange={(val) => {
+                      const found = suppliers.find((s) => s.id === val);
+                      setForm({ ...form, supplier: val, supplierName: found?.supplierName || val });
+                    }}
+                    options={suppliers.map((s) => ({
+                      value: s.id,
+                      label: s.supplierName || s.name,
+                    }))}
+                    placeholder="Supplier seçin..."
+                  />
+                </FieldWrapper>
+              ) : (
+                <TextInput
+                  label="Supplier"
+                  required
+                  value={form.supplier}
+                  onChange={(v) => setForm({ ...form, supplier: v, supplierName: v })}
+                />
+              )}
               <TextInput
                 label="Company"
                 required

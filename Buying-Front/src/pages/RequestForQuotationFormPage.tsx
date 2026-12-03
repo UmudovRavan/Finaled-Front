@@ -4,7 +4,8 @@ import { Plus, Trash2 } from 'lucide-react';
 import { buyingService } from '../api';
 import { DocFormLayout, FormSection, ItemsTableEditor } from '../components/buying';
 import { CheckboxInput, SelectInput, TextInput } from '../components/buying/FormFields';
-import type { RequestForQuotationDto } from '../types';
+import { PremiumSelect } from '../components/common';
+import type { RequestForQuotationDto, SupplierDto } from '../types';
 import { toast } from '../utils';
 
 const EMPTY_RFQ: Partial<RequestForQuotationDto> = {
@@ -32,6 +33,11 @@ export const RequestForQuotationFormPage: React.FC = () => {
   const [activeTab, setActiveTab] = useState('details');
   const [form, setForm] = useState<Partial<RequestForQuotationDto>>(EMPTY_RFQ);
   const [saving, setSaving] = useState(false);
+  const [suppliersList, setSuppliersList] = useState<SupplierDto[]>([]);
+
+  useEffect(() => {
+    buyingService.getSuppliers().then(setSuppliersList).catch(() => {});
+  }, []);
 
   useEffect(() => {
     if (!isNew && id) {
@@ -160,18 +166,41 @@ export const RequestForQuotationFormPage: React.FC = () => {
                 <tbody className="divide-y divide-slate-100 dark:divide-zinc-800">
                   {(form.suppliers || []).map((s, idx) => (
                     <tr key={idx}>
-                      <td className="px-3 py-2">
-                        <input
-                          type="text"
-                          disabled={!!isSubmitted}
-                          value={s.supplier}
-                          onChange={(e) => {
-                            const next = [...(form.suppliers || [])];
-                            next[idx] = { ...next[idx], supplier: e.target.value };
-                            setForm({ ...form, suppliers: next });
-                          }}
-                          className="w-full px-2 py-1.5 rounded-lg bg-slate-50 dark:bg-zinc-900 border border-slate-200 dark:border-zinc-700"
-                        />
+                      <td className="px-3 py-2 min-w-[190px]">
+                        {suppliersList.length > 0 ? (
+                          <PremiumSelect
+                            disabled={!!isSubmitted}
+                            value={s.supplier}
+                            onValueChange={(val) => {
+                              const found = suppliersList.find((x) => x.id === val);
+                              const next = [...(form.suppliers || [])];
+                              next[idx] = {
+                                ...next[idx],
+                                supplier: val,
+                                supplierName: found?.supplierName || val,
+                                emailId: next[idx].emailId || found?.emailId || '',
+                              };
+                              setForm({ ...form, suppliers: next });
+                            }}
+                            options={suppliersList.map((x) => ({
+                              value: x.id,
+                              label: x.supplierName || x.name,
+                            }))}
+                            placeholder="Supplier seçin..."
+                          />
+                        ) : (
+                          <input
+                            type="text"
+                            disabled={!!isSubmitted}
+                            value={s.supplier}
+                            onChange={(e) => {
+                              const next = [...(form.suppliers || [])];
+                              next[idx] = { ...next[idx], supplier: e.target.value };
+                              setForm({ ...form, suppliers: next });
+                            }}
+                            className="w-full px-2 py-1.5 rounded-lg bg-slate-50 dark:bg-zinc-900 border border-slate-200 dark:border-zinc-700"
+                          />
+                        )}
                       </td>
                       <td className="px-3 py-2">
                         <input

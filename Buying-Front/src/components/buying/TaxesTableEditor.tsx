@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { Plus, Trash2 } from 'lucide-react';
 import type { BuyingTaxRow } from '../../types';
 import { PremiumSelect } from '../common';
@@ -18,23 +18,37 @@ export const TaxesTableEditor: React.FC<TaxesTableEditorProps> = ({
   currency = 'USD',
   readOnly = false,
 }) => {
-  const recalculate = (rows: BuyingTaxRow[]) => {
-    let runningTotal = netTotal;
+  const recalculate = (rows: BuyingTaxRow[], baseNet = netTotal) => {
+    let runningTotal = baseNet;
     return rows.map((row) => {
       const rate = Number(row.rate || 0);
       const taxAmount =
         row.chargeType === 'Actual'
           ? Number(row.taxAmount || 0)
-          : Number(((netTotal * rate) / 100).toFixed(2));
+          : Number(((baseNet * rate) / 100).toFixed(2));
       runningTotal = Number((runningTotal + taxAmount).toFixed(2));
       return {
         ...row,
-        netAmount: netTotal,
+        netAmount: baseNet,
         taxAmount,
         total: runningTotal,
       };
     });
   };
+
+  useEffect(() => {
+    if (taxes.length === 0) return;
+    const updated = recalculate(taxes, netTotal);
+    const changed = updated.some(
+      (u, idx) =>
+        u.taxAmount !== taxes[idx]?.taxAmount ||
+        u.total !== taxes[idx]?.total ||
+        u.netAmount !== taxes[idx]?.netAmount
+    );
+    if (changed) {
+      onChange(updated);
+    }
+  }, [netTotal]);
 
   const addRow = () => {
     onChange(

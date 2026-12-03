@@ -28,21 +28,23 @@ export const MaterialRequestFormPage: React.FC = () => {
   useEffect(() => {
     if (!isNew && id) {
       buyingService
-        .listSetupResource('transactions/material-requests')
-        .then((list) => {
-          const found = list.find((r) => String(r.id) === String(id));
-          if (found) setForm(found as any);
-        })
-        .catch(() => {});
+        .getMaterialRequestById(id)
+        .then(setForm)
+        .catch(() => toast.error('Xəta', 'Material Request yüklənə bilmədi.'));
     }
   }, [id, isNew]);
+
+  const isSubmitted = form.status && form.status !== 'Draft';
 
   const handleSave = async () => {
     try {
       setSaving(true);
-      const created = await buyingService.createSetupResource('transactions/material-requests', form).catch(() => null);
-      if (created?.id) navigate(`/material-request/${created.id}`, { replace: true });
-      else toast.success('Yadda saxlanıldı');
+      if (isNew) {
+        const created = await buyingService.createMaterialRequest(form);
+        navigate(`/material-request/${created.id}`, { replace: true });
+      } else if (id) {
+        setForm(await buyingService.updateMaterialRequest(id, form));
+      }
     } finally {
       setSaving(false);
     }
@@ -61,8 +63,24 @@ export const MaterialRequestFormPage: React.FC = () => {
       ]}
       activeTab={activeTab}
       onTabChange={setActiveTab}
-      onSave={handleSave}
+      onSave={!isSubmitted ? handleSave : undefined}
       saving={saving}
+      onSubmit={
+        !isNew && form.status === 'Draft' && id
+          ? async () => {
+              await buyingService.submitMaterialRequest(id);
+              setForm(await buyingService.getMaterialRequestById(id));
+            }
+          : undefined
+      }
+      onCancelDoc={
+        !isNew && isSubmitted && form.status !== 'Cancelled' && id
+          ? async () => {
+              await buyingService.cancelMaterialRequest(id);
+              setForm(await buyingService.getMaterialRequestById(id));
+            }
+          : undefined
+      }
       createOptions={
         !isNew
           ? [

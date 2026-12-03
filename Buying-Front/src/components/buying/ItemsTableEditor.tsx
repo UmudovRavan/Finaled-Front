@@ -1,6 +1,8 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { Plus, Trash2 } from 'lucide-react';
-import type { BuyingLineItem } from '../../types';
+import { buyingService } from '../../api';
+import type { BuyingLineItem, GenericMasterRecord } from '../../types';
+import { PremiumSelect } from '../common';
 
 interface ItemsTableEditorProps {
   items: BuyingLineItem[];
@@ -21,6 +23,12 @@ export const ItemsTableEditor: React.FC<ItemsTableEditorProps> = ({
   currency = 'USD',
   readOnly = false,
 }) => {
+  const [catalogItems, setCatalogItems] = useState<GenericMasterRecord[]>([]);
+
+  useEffect(() => {
+    buyingService.listSetupResource('setup/items').then(setCatalogItems).catch(() => {});
+  }, []);
+
   const addRow = () => {
     onChange([
       ...items,
@@ -81,15 +89,42 @@ export const ItemsTableEditor: React.FC<ItemsTableEditorProps> = ({
               items.map((item, idx) => (
                 <tr key={idx} className="text-xs">
                   <td className="px-3 py-2 text-slate-400">{idx + 1}</td>
-                  <td className="px-3 py-2">
-                    <input
-                      type="text"
-                      disabled={readOnly}
-                      value={item.itemCode}
-                      onChange={(e) => updateRow(idx, { itemCode: e.target.value })}
-                      placeholder="ITEM-001"
-                      className="w-full px-2 py-1.5 rounded-lg bg-slate-50 dark:bg-zinc-900 border border-slate-200 dark:border-zinc-700 text-slate-900 dark:text-white focus:outline-none focus:border-indigo-500"
-                    />
+                  <td className="px-3 py-2 min-w-[170px]">
+                    {catalogItems.length > 0 ? (
+                      <PremiumSelect
+                        disabled={readOnly}
+                        value={(item as any).itemId || item.itemCode || ''}
+                        onValueChange={(val) => {
+                          const found = catalogItems.find((c) => c.id === val || c.itemCode === val);
+                          if (found) {
+                            const rate = Number(found.standardRate ?? found.standardBuyingRate ?? item.rate ?? 0);
+                            updateRow(idx, {
+                              ...( { itemId: found.id } as any ),
+                              itemCode: found.itemCode || found.name,
+                              itemName: found.name,
+                              uom: found.stockUom || item.uom || 'Nos',
+                              rate,
+                            });
+                          } else {
+                            updateRow(idx, { itemCode: val });
+                          }
+                        }}
+                        options={catalogItems.map((c) => ({
+                          value: c.id,
+                          label: c.itemCode ? `${c.itemCode} — ${c.name}` : c.name,
+                        }))}
+                        placeholder="Item seçin..."
+                      />
+                    ) : (
+                      <input
+                        type="text"
+                        disabled={readOnly}
+                        value={item.itemCode}
+                        onChange={(e) => updateRow(idx, { itemCode: e.target.value })}
+                        placeholder="ITEM-001"
+                        className="w-full px-2 py-1.5 rounded-lg bg-slate-50 dark:bg-zinc-900 border border-slate-200 dark:border-zinc-700 text-slate-900 dark:text-white focus:outline-none focus:border-indigo-500"
+                      />
+                    )}
                   </td>
                   {showRequiredBy && (
                     <td className="px-3 py-2">

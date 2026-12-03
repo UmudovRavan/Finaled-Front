@@ -13,8 +13,9 @@ export const PurchaseInvoicePage: React.FC = () => {
   const load = useCallback(async () => {
     try {
       setLoading(true);
-      const data = await buyingService.listSetupResource('transactions/purchase-invoices').catch(() => []);
-      setRows(data as any);
+      setRows(await buyingService.getPurchaseInvoices());
+    } catch {
+      setRows([]);
     } finally {
       setLoading(false);
     }

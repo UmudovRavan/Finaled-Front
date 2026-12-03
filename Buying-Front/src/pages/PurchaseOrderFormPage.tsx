@@ -8,7 +8,9 @@ import {
   TaxesTableEditor,
 } from '../components/buying';
 import { CheckboxInput, SelectInput, TextInput } from '../components/buying/FormFields';
-import type { PurchaseOrderDto } from '../types';
+import type { PurchaseOrderDto, SupplierDto } from '../types';
+import { FieldWrapper } from '../components/buying/FormFields';
+import { PremiumSelect } from '../components/common';
 import { formatCurrency, toast } from '../utils';
 
 const EMPTY_PO: Partial<PurchaseOrderDto> = {
@@ -47,6 +49,11 @@ export const PurchaseOrderFormPage: React.FC = () => {
   const [discountPct, setDiscountPct] = useState(0);
   const [discountAmt, setDiscountAmt] = useState(0);
   const [connections, setConnections] = useState<any>(null);
+  const [suppliers, setSuppliers] = useState<SupplierDto[]>([]);
+
+  useEffect(() => {
+    buyingService.getSuppliers().then(setSuppliers).catch(() => {});
+  }, []);
 
   useEffect(() => {
     if (!isNew && id) {
@@ -202,14 +209,37 @@ export const PurchaseOrderFormPage: React.FC = () => {
                 onChange={(v) => setForm({ ...form, namingSeries: v })}
                 options={['PUR-ORD-.YYYY.-']}
               />
-              <TextInput
-                label="Supplier"
-                required
-                disabled={!!isSubmitted}
-                value={form.supplier}
-                onChange={(v) => setForm({ ...form, supplier: v, supplierName: v })}
-                placeholder="Supplier seçin"
-              />
+              {suppliers.length > 0 ? (
+                <FieldWrapper label="Supplier" required>
+                  <PremiumSelect
+                    disabled={!!isSubmitted}
+                    value={form.supplierId || form.supplier || ''}
+                    onValueChange={(val) => {
+                      const found = suppliers.find((s) => s.id === val);
+                      setForm({
+                        ...form,
+                        supplierId: val,
+                        supplier: val,
+                        supplierName: found?.supplierName || val,
+                      });
+                    }}
+                    options={suppliers.map((s) => ({
+                      value: s.id,
+                      label: s.supplierName || s.name,
+                    }))}
+                    placeholder="Supplier seçin..."
+                  />
+                </FieldWrapper>
+              ) : (
+                <TextInput
+                  label="Supplier"
+                  required
+                  disabled={!!isSubmitted}
+                  value={form.supplier}
+                  onChange={(v) => setForm({ ...form, supplier: v, supplierName: v })}
+                  placeholder="Supplier seçin"
+                />
+              )}
               <TextInput
                 label="Order Confirmation No"
                 disabled={!!isSubmitted}

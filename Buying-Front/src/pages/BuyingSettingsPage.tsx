@@ -15,7 +15,7 @@ const DEFAULT_SETTINGS: BuyingSettingsDto = {
   roleToOverrideStopAction: '',
   poRequired: 'No',
   prRequired: 'No',
-  projectUpdateFrequency: 'Each Transaction',
+  projectUpdateFrequency: 'Monthly',
   overOrderAllowance: 0,
   allowMultipleItems: false,
   allowNegativeRatesForItems: false,
@@ -120,7 +120,7 @@ export const BuyingSettingsPage: React.FC = () => {
               onChange={(v) =>
                 setSettings({ ...settings, supplierNamingBy: v as BuyingSettingsDto['supplierNamingBy'] })
               }
-              options={['Supplier Name', 'Naming Series', 'Auto Name']}
+              options={['Supplier Name', 'Naming Series']}
             />
             <TextInput
               label="Default Supplier Group"
@@ -185,7 +185,7 @@ export const BuyingSettingsPage: React.FC = () => {
                     projectUpdateFrequency: v as BuyingSettingsDto['projectUpdateFrequency'],
                   })
                 }
-                options={['Each Transaction', 'Manual']}
+                options={['Daily', 'Weekly', 'Monthly']}
               />
               <TextInput
                 label="Over Order Allowance (%)"

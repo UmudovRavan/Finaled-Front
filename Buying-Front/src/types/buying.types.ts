@@ -278,6 +278,7 @@ export interface SupplierDto {
   holdType?: string;
   releaseDate?: string;
   website?: string;
+  emailId?: string;
   supplierDetails?: string;
   accounts?: Array<{
     company: string;
@@ -289,7 +290,7 @@ export interface SupplierDto {
 }
 
 export interface BuyingSettingsDto {
-  supplierNamingBy: 'Supplier Name' | 'Naming Series' | 'Auto Name';
+  supplierNamingBy: 'Supplier Name' | 'Naming Series';
   defaultSupplierGroup?: string;
   defaultBuyingPriceList?: string;
   maintainSameRate: boolean;
@@ -297,7 +298,7 @@ export interface BuyingSettingsDto {
   roleToOverrideStopAction?: string;
   poRequired: 'No' | 'Yes';
   prRequired: 'No' | 'Yes';
-  projectUpdateFrequency: 'Each Transaction' | 'Manual';
+  projectUpdateFrequency: 'Daily' | 'Weekly' | 'Monthly';
   overOrderAllowance: number;
   allowMultipleItems: boolean;
   allowNegativeRatesForItems: boolean;

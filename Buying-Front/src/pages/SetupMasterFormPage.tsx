@@ -24,10 +24,15 @@ export const SetupMasterFormPage: React.FC<{ config: SetupMasterConfig }> = ({ c
 
   useEffect(() => {
     if (!isNew && id) {
-      buyingService
-        .listSetupResource(config.endpoint)
-        .then((list) => {
-          const found = list.find((r) => String(r.id) === String(id));
+      const fetchDetail =
+        config.endpoint === 'setup/item-prices'
+          ? buyingService
+              .listSetupResource(config.endpoint)
+              .then((list) => list.find((r) => String(r.id) === String(id)))
+          : buyingService.getSetupResourceById(config.endpoint, id);
+
+      fetchDetail
+        .then((found) => {
           if (found) {
             setFormState({ countries: [], ...found });
             setDirty(false);

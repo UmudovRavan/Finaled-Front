@@ -2,8 +2,9 @@ import React, { useEffect, useMemo, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { buyingService } from '../api';
 import { DocFormLayout, FormSection, ItemsTableEditor, TaxesTableEditor } from '../components/buying';
-import { CheckboxInput, SelectInput, TextInput } from '../components/buying/FormFields';
-import type { SupplierQuotationDto } from '../types';
+import { CheckboxInput, FieldWrapper, SelectInput, TextInput } from '../components/buying/FormFields';
+import { PremiumSelect } from '../components/common';
+import type { SupplierDto, SupplierQuotationDto } from '../types';
 import { formatCurrency, toast } from '../utils';
 
 const EMPTY_SQ: Partial<SupplierQuotationDto> = {
@@ -31,6 +32,11 @@ export const SupplierQuotationFormPage: React.FC = () => {
   const [activeTab, setActiveTab] = useState('details');
   const [form, setForm] = useState<Partial<SupplierQuotationDto>>(EMPTY_SQ);
   const [saving, setSaving] = useState(false);
+  const [suppliers, setSuppliers] = useState<SupplierDto[]>([]);
+
+  useEffect(() => {
+    buyingService.getSuppliers().then(setSuppliers).catch(() => {});
+  }, []);
 
   useEffect(() => {
     if (!isNew && id) {
@@ -143,13 +149,31 @@ export const SupplierQuotationFormPage: React.FC = () => {
                 onChange={(v) => setForm({ ...form, namingSeries: v })}
                 options={['PUR-SQTN-.YYYY.-']}
               />
-              <TextInput
-                label="Supplier"
-                required
-                disabled={!!isSubmitted}
-                value={form.supplier}
-                onChange={(v) => setForm({ ...form, supplier: v, supplierName: v })}
-              />
+              {suppliers.length > 0 ? (
+                <FieldWrapper label="Supplier" required>
+                  <PremiumSelect
+                    disabled={!!isSubmitted}
+                    value={form.supplier || ''}
+                    onValueChange={(val) => {
+                      const found = suppliers.find((s) => s.id === val);
+                      setForm({ ...form, supplier: val, supplierName: found?.supplierName || val });
+                    }}
+                    options={suppliers.map((s) => ({
+                      value: s.id,
+                      label: s.supplierName || s.name,
+                    }))}
+                    placeholder="Supplier seçin..."
+                  />
+                </FieldWrapper>
+              ) : (
+                <TextInput
+                  label="Supplier"
+                  required
+                  disabled={!!isSubmitted}
+                  value={form.supplier}
+                  onChange={(v) => setForm({ ...form, supplier: v, supplierName: v })}
+                />
+              )}
               <TextInput
                 label="Company"
                 required

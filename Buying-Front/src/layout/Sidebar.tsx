@@ -112,11 +112,11 @@ export const Sidebar: React.FC<SidebarProps> = ({
     return () => document.removeEventListener('mousedown', handleClickOutside);
   }, []);
 
-  const desktopUrl = (import.meta.env.VITE_INFO_WEB_URL || 'http://localhost:5173') + '/desktop';
-  const crmUrl = import.meta.env.VITE_CRM_WEB_URL || 'http://localhost:5175';
-  const tmsUrl = import.meta.env.VITE_TMS_WEB_URL || 'http://localhost:3000';
-  const accUrl = import.meta.env.VITE_ACC_WEB_URL || 'http://localhost:5176';
-  const stockUrl = import.meta.env.VITE_STOCK_WEB_URL || 'http://localhost:5177';
+  const desktopUrl = (import.meta.env.VITE_INFO_WEB_URL || 'https://info.altensor.com') + '/desktop';
+  const crmUrl = import.meta.env.VITE_CRM_WEB_URL || 'https://crm.altensor.com';
+  const tmsUrl = import.meta.env.VITE_TMS_WEB_URL || 'https://tms.altensor.com';
+  const accUrl = import.meta.env.VITE_ACC_WEB_URL || 'https://accounting.altensor.com';
+  const stockUrl = import.meta.env.VITE_STOCK_WEB_URL || 'https://stock.altensor.com';
 
   const apps = [
     { name: 'Desktop', url: desktopUrl, color: 'bg-slate-600' },

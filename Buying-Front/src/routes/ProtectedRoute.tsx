@@ -28,7 +28,9 @@ export const ProtectedRoute: React.FC<ProtectedRouteProps> = ({
     return <Navigate to="/login" state={{ from: location }} replace />;
   }
 
-  if (requiredModule && !hasModule(requiredModule) && !hasRole('admin')) {
+  const isAdmin = hasRole('admin') || hasRole('PlatformSuperAdmin') || hasRole('TenantAdmin');
+
+  if (requiredModule && !hasModule(requiredModule) && !isAdmin) {
     return (
       <div className="min-h-screen flex items-center justify-center bg-slate-50 dark:bg-[#0B0F19] p-6 text-center">
         <div className="max-w-md rounded-2xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 p-6 shadow-lg">
@@ -58,7 +60,7 @@ export const ProtectedRoute: React.FC<ProtectedRouteProps> = ({
     );
   }
 
-  if (requiredPermission && !hasPermission(requiredPermission) && !hasRole('admin')) {
+  if (requiredPermission && !hasPermission(requiredPermission) && !isAdmin) {
     return (
       <div className="min-h-screen flex items-center justify-center bg-slate-50 dark:bg-[#0B0F19] p-6 text-center">
         <div className="max-w-md rounded-2xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 p-6 shadow-lg">

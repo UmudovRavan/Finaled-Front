@@ -3,7 +3,7 @@ import type { AxiosError, InternalAxiosRequestConfig } from 'axios';
 import { authService } from './authService';
 import { notifyApiMutationSuccess, notifyApiError } from '../utils/toast';
 
-const baseURL = import.meta.env.VITE_BUYING_API_URL || 'http://localhost:5250/api';
+const baseURL = import.meta.env.VITE_BUYING_API_URL || 'https://api-buying.altensor.com/api';
 
 export const axiosClient = axios.create({
   baseURL,

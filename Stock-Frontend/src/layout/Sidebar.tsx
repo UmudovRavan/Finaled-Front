@@ -167,16 +167,18 @@ export const Sidebar: React.FC<SidebarProps> = ({
     }));
   };
 
-  const desktopUrl = (import.meta.env.VITE_INFO_WEB_URL || 'http://localhost:5173') + '/desktop';
-  const crmUrl = import.meta.env.VITE_CRM_WEB_URL || 'http://localhost:5175';
-  const tmsUrl = import.meta.env.VITE_TMS_WEB_URL || 'http://localhost:3000';
-  const accUrl = import.meta.env.VITE_ACC_WEB_URL || 'http://localhost:5176';
+  const desktopUrl = (import.meta.env.VITE_INFO_WEB_URL || 'https://info.altensor.com') + '/desktop';
+  const crmUrl = import.meta.env.VITE_CRM_WEB_URL || 'https://crm.altensor.com';
+  const tmsUrl = import.meta.env.VITE_TMS_WEB_URL || 'https://tms.altensor.com';
+  const accUrl = import.meta.env.VITE_ACC_WEB_URL || 'https://accounting.altensor.com';
+  const buyingUrl = import.meta.env.VITE_BUYING_WEB_URL || 'https://buying.altensor.com';
 
   const apps = [
     { name: 'Desktop', url: desktopUrl, color: 'bg-slate-600' },
     { name: 'Task Management', url: tmsUrl, color: 'bg-indigo-600' },
     { name: 'Altensor CRM', url: crmUrl, color: 'bg-fuchsia-600' },
     { name: 'Accounting', url: accUrl, color: 'bg-emerald-600' },
+    { name: 'Buying', url: buyingUrl, color: 'bg-sky-600' },
   ];
 
   return (
